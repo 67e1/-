@@ -1,0 +1,3007 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <title>ملفات التحقيق السرية: مطاردة الظلال</title>
+  <meta name="claude:search" content="لعبة تحقيق جنائي عربية تفاعلية بأجواء الأفلام البوليسية القديمة. تفحص صور المشتبه بهم وتجمع الأدلة على لوحة فلين بخيوط حمراء ثم تكشف القاتل. فيها قضايا عادية وحملة للقبض على قتلة متسلسلين مع رتب ونقاط وحفظ تلقائي. تشبه ألعاب الغموض والألغاز البوليسية." />
+  <!-- Google Fonts: Cairo, Tajawal & Amiri -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'Tajawal', 'sans-serif'],
+            amiri: ['Amiri', 'Cairo', 'serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+          },
+          colors: {
+            obsidian: '#191816',
+            desk: '#23211e',
+            deskDark: '#171513',
+            deskLight: '#2c2925',
+            deskBorder: '#3a352f',
+            panelDark: '#1d1b18',
+            panelMid: '#2a2723',
+            borderMuted: '#3f3932',
+            amberLamp: '#b58d52',
+            brass: '#b58d52',
+            brassLight: '#d8be8f',
+            crimson: '#942929',
+            crimsonBright: '#9c2626',
+            stampRed: '#942929',
+            forensicBlue: '#2c4a63',
+            penBlue: '#2c4a63',
+            emeraldInk: '#2f523a',
+            archGreen: '#2f523a',
+            parchment: '#ebe4d5',
+            parchmentDark: '#e2d9c5',
+            paper: '#ebe4d5',
+            paperCard: '#f2eadb',
+            paperAged: '#dfd5c0',
+            corkFrame: '#3d2f22',
+            stickyPaper: '#e3d28f',
+            carbonInk: '#1d1b18',
+            ink: '#1d1b18',
+            inkMuted: '#595248',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root { color-scheme: dark; box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+    html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+    body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: #191816; z-index: 45; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background-color: #191816;
+      color: #ebe4d5;
+      background-image:
+        radial-gradient(rgba(235, 228, 213, 0.025) 1px, transparent 1px);
+      background-size: 18px 18px;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .typewriter-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+    /* Matte Archival Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #191816; }
+    ::-webkit-scrollbar-thumb { background: #3a352f; border-radius: 2px; }
+    ::-webkit-scrollbar-thumb:hover { background: #b58d52; }
+
+    /* Archival Dossier Cards (Flat Matte, Crisp 2px-3px Corners) */
+    .dossier-card, .desk-panel {
+      background-color: #23211e;
+      border: 1px solid #3a352f;
+      border-radius: 3px !important;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    .paper-sheet {
+      background-color: #ebe4d5;
+      color: #1d1b18;
+      border: 1px solid #c5b89e;
+      border-radius: 2px;
+    }
+
+    .paper-sub {
+      background-color: #e2d9c5;
+      color: #1d1b18;
+      border: 1px solid #c2b499;
+      border-radius: 2px;
+    }
+
+    /* Realistic Matte Corkboard */
+    .corkboard-surface {
+      background-color: #5c4a38;
+      background-image:
+        radial-gradient(rgba(29, 27, 24, 0.24) 1px, transparent 1px),
+        radial-gradient(rgba(235, 228, 213, 0.08) 1px, transparent 1px);
+      background-size: 16px 16px, 9px 9px;
+      background-position: 0 0, 4px 4px;
+      box-shadow: inset 0 0 48px rgba(15, 12, 9, 0.72);
+      border-radius: 3px !important;
+      touch-action: none;
+      cursor: grab;
+    }
+    .corkboard-surface.panning { cursor: grabbing; }
+
+    .board-fullscreen {
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 60 !important;
+      width: 100vw !important;
+      height: 100dvh !important;
+      border-radius: 0 !important;
+      border-width: 0 !important;
+      margin: 0 !important;
+    }
+
+    /* Archival Index & Polaroid Board Cards */
+    .manila-card {
+      background-color: #f2eadb;
+      color: #1d1b18;
+      border: 1px solid #b8aa90;
+      border-radius: 2px !important;
+      box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.38);
+    }
+    .polaroid-card {
+      background-color: #ebe4d5;
+      color: #1d1b18;
+      border: 1px solid #b8aa90;
+      border-radius: 2px !important;
+      box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Hotspots (Matte Archival Markers) */
+    @keyframes hotspotPulse {
+      0% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -50%) scale(1.1); }
+      100% { transform: translate(-50%, -50%) scale(1); }
+    }
+    .hotspot-dot {
+      animation: hotspotPulse 2.2s infinite;
+      cursor: zoom-in;
+      transition: transform 0.15s ease;
+    }
+    .hotspot-dot:hover { transform: translate(-50%, -50%) scale(1.2); }
+    .hotspot-found { animation: none; transform: translate(-50%, -50%) scale(1); }
+    .hotspot-subtle { opacity: 0.62; width: 26px !important; height: 26px !important; }
+    .hotspot-subtle:hover { opacity: 1; }
+
+    .signature-card-glow {
+      border: 2px solid #942929 !important;
+      background-color: #f4e6e2 !important;
+      color: #1d1b18 !important;
+    }
+
+    /* Dried Ink Official Stamp */
+    .official-stamp {
+      border: 3px double #942929;
+      color: #942929;
+      font-family: 'Amiri', 'Cairo', serif;
+      transform: rotate(-7deg);
+      border-radius: 2px;
+      font-weight: 700;
+    }
+    .official-stamp-green {
+      border: 3px double #2f523a;
+      color: #2f523a;
+      font-family: 'Amiri', 'Cairo', serif;
+      transform: rotate(-5deg);
+      border-radius: 2px;
+      font-weight: 700;
+    }
+    @keyframes stampSlam {
+      0% { transform: scale(2.2) rotate(-14deg); opacity: 0; }
+      70% { transform: scale(0.95) rotate(-5deg); opacity: 1; }
+      100% { transform: scale(1) rotate(-7deg); opacity: 1; }
+    }
+    .stamp-slam { animation: stampSlam 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    @keyframes slamShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .slam-shake { animation: slamShake 0.35s ease-in-out; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in { animation: fadeIn 0.2s ease-out forwards; }
+
+    .red-thread { cursor: pointer; transition: stroke-width 0.15s ease; }
+    .red-thread:hover { stroke-width: 5; }
+
+    .board-card {
+      position: absolute;
+      user-select: none;
+      touch-action: none;
+      cursor: grab;
+      border-radius: 2px;
+      box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.38);
+    }
+    .board-card:active { cursor: grabbing; z-index: 40 !important; }
+
+    /* Pale Archival Sticky Note */
+    .sticky-note {
+      background-color: #e3d28f;
+      color: #1d1b18;
+      border: 1px solid #bba965;
+      border-radius: 2px !important;
+      box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.35);
+    }
+  </style>
+</head>
+<body class="text-parchment selection:bg-amberLamp/30 selection:text-parchment">
+
+  <!-- ==================== TOP HEADER & MODE SWITCHER ==================== -->
+  <header style="top: env(safe-area-inset-top, 0px)" class="sticky z-40 bg-obsidian border-b-2 border-deskBorder">
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <!-- Brand & Rank -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-[3px] bg-desk border border-deskBorder flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6 text-amberLamp" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M21 21l-4.35-4.35"></path>
+            <path d="M11 8v3l2 2"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-sm sm:text-base font-black text-parchment font-amiri tracking-wide leading-tight">ملفات التحقيق السرية: مطاردة الظلال</h1>
+            <span id="hudRankBadge" class="text-[10px] sm:text-[11px] font-extrabold px-2 py-0.5 rounded-[2px] bg-deskLight text-brassLight border border-deskBorder">متدرب 📋</span>
+          </div>
+          <div class="flex items-center gap-2.5 text-[11px] text-stone-400 mt-0.5 flex-wrap font-mono">
+            <span>النقاط: <strong id="hudXP" class="text-parchment">0 XP</strong></span>
+            <span>العادية: <strong id="hudNormalSolved" class="text-emerald-400">0</strong></span>
+            <span>القتلة: <strong id="hudSerialCaught" class="text-red-400">0</strong></span>
+            <span id="autoSaveBadge" class="text-[10px] text-emerald-300 bg-emeraldInk/30 px-1.5 py-0.5 rounded-[2px] border border-emeraldInk">تم الحفظ ✓</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mode Switcher Pill -->
+      <div class="flex items-center bg-desk p-1 rounded-[3px] border border-deskBorder">
+        <button id="modeBtn-normal" onclick="switchMode('normal')" class="px-3 py-1.5 rounded-[2px] text-xs font-black transition flex items-center gap-1.5">
+          <span>🔍</span><span>المود العادي</span>
+        </button>
+        <button id="modeBtn-serial" onclick="switchMode('serial')" class="px-3 py-1.5 rounded-[2px] text-xs font-black transition flex items-center gap-1.5">
+          <span>🩸</span><span>القاتل المتسلسل</span>
+          <span id="serialLevelPill" class="text-[10px] px-1.5 py-0.5 rounded-[2px] bg-crimson text-parchment font-mono">L1</span>
+        </button>
+      </div>
+
+      <!-- Utility & Audio Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button id="soundToggleBtn" onclick="toggleSound()" title="تشغيل/كتم المؤثرات الصوتية" class="px-2.5 py-1.5 rounded-[3px] bg-desk hover:bg-deskLight border border-deskBorder text-xs font-bold text-parchment transition">
+          🔊
+        </button>
+        <button id="rainToggleBtn" onclick="toggleRain()" title="صوت المطر الخفيف بالخلفية" class="px-2.5 py-1.5 rounded-[3px] bg-desk hover:bg-deskLight border border-deskBorder text-xs font-bold text-stone-400 transition">
+          🌧️
+        </button>
+        <button onclick="openProfileModal()" class="px-3 py-1.5 rounded-[3px] bg-desk hover:bg-deskLight border border-amberLamp/60 text-brassLight text-xs font-bold flex items-center gap-1 transition active:scale-95">
+          <span>💾</span><span class="hidden sm:inline">السجل والحفظ</span>
+        </button>
+        <button id="newNormalCaseBtn" onclick="startFreshNormalCase(true)" class="px-3 py-1.5 rounded-[3px] bg-amberLamp hover:bg-brassLight text-carbonInk text-xs font-black transition active:scale-95">
+          🎲 قضية جديدة
+        </button>
+      </div>
+    </div>
+
+    <!-- Workspace Navigation Tabs -->
+    <nav class="max-w-7xl mx-auto px-3 sm:px-5 pb-2.5 overflow-x-auto">
+      <div class="flex items-center gap-1.5 min-w-max">
+        <button data-tab="scene" onclick="switchTab('scene')" class="tab-btn px-3 py-1.5 rounded-[2px] text-xs sm:text-sm font-bold transition">مسرح الجريمة</button>
+        <button data-tab="suspects" onclick="switchTab('suspects')" class="tab-btn px-3 py-1.5 rounded-[2px] text-xs sm:text-sm font-bold transition">ملفات المتهمين</button>
+        <button data-tab="phone" onclick="switchTab('phone')" class="tab-btn px-3 py-1.5 rounded-[2px] text-xs sm:text-sm font-bold transition">الهاتف والسجلات</button>
+        <button data-tab="forensics" onclick="switchTab('forensics')" class="tab-btn px-3 py-1.5 rounded-[2px] text-xs sm:text-sm font-bold transition">التقرير الجنائي والمخطط</button>
+        <button data-tab="interrogation" onclick="switchTab('interrogation')" class="tab-btn px-3 py-1.5 rounded-[2px] text-xs sm:text-sm font-bold transition">غرفة الاستجواب</button>
+        <button data-tab="board" onclick="switchTab('board')" class="tab-btn px-3 py-1.5 rounded-[2px] text-xs sm:text-sm font-bold transition">سبورة الأدلة</button>
+        <button data-tab="accuse" onclick="switchTab('accuse')" class="tab-btn px-3 py-1.5 rounded-[2px] text-xs sm:text-sm font-bold transition"><span id="accuseTabLabel">الاتهام النهائي</span></button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ==================== TOAST CONTAINER ==================== -->
+  <div id="toastContainer" class="fixed bottom-4 left-4 z-50 flex flex-col gap-2 max-w-xs sm:max-w-sm pointer-events-none"></div>
+
+  <!-- ==================== WELCOME BACK BANNER ==================== -->
+  <div id="welcomeBackBanner" class="hidden max-w-7xl mx-auto px-3 sm:px-5 pt-4">
+    <div class="paper-sheet p-4 flex flex-wrap items-center justify-between gap-3 fade-in">
+      <div class="space-y-1">
+        <h2 class="font-bold text-ink text-sm sm:text-base">مرحباً بعودتك أيها المحقق — تم استرجاع ملفاتك الأرشيفية بنجاح.</h2>
+        <p id="welcomeBackSub" class="text-xs text-inkMuted"></p>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap">
+        <button onclick="switchMode('serial'); dismissWelcomeBanner();" class="px-3.5 py-2 rounded-[2px] bg-stampRed hover:bg-[#a83232] text-paper text-xs font-bold transition">
+          متابعة مطاردة القاتل المتسلسل
+        </button>
+        <button onclick="switchMode('normal'); dismissWelcomeBanner();" class="px-3.5 py-2 rounded-[2px] bg-penBlue hover:bg-[#375b78] text-paper text-xs font-bold transition">
+          قضية عادية جديدة
+        </button>
+        <button onclick="dismissWelcomeBanner()" class="text-inkMuted hover:text-ink px-2 text-lg font-bold">&times;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN WORKSPACE ==================== -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-5 py-4 pb-16 space-y-4">
+
+    <!-- SERIAL KILLER CAMPAIGN BANNER -->
+    <section id="serialCampaignBanner" class="hidden desk-panel p-4 border-r-4 border-r-stampRed space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="skTierBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-[2px] bg-stampRed text-paper">المستوى 1 — مبتدئ</span>
+            <span id="skCodename" class="text-base sm:text-lg font-bold text-paper">القاتل المتسلسل: شبح الساعة</span>
+            <span id="skProgressPill" class="text-xs font-bold px-2 py-0.5 rounded-[2px] bg-panelMid text-paper border border-borderMuted typewriter-code">الجريمة 1 من 3</span>
+          </div>
+          <p id="skStatusDesc" class="text-xs sm:text-sm text-[#c7bfb0]">ابحث عن التوقيع السري للقاتل المتسلسل في مسرح الجريمة أو الهاتف أو الاستجواب لتوثيقه في ملف المطاردة.</p>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap">
+          <button id="skAdvanceBtn" onclick="advanceSerialCase()" class="hidden px-4 py-2 rounded-[2px] bg-archGreen hover:bg-[#416b53] text-paper font-bold text-xs sm:text-sm border border-[#4e7d63] transition">
+            ✓ توثيق الدليل والانتقال للجريمة التالية
+          </button>
+          <button id="skEnterShowdownBtn" onclick="switchTab('accuse')" class="hidden px-4 py-2 rounded-[2px] bg-stampRed hover:bg-[#a83232] text-paper font-bold text-xs sm:text-sm border border-[#b84444] transition">
+            المواجهة النهائية وكشف القاتل المتسلسل
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-2.5 border-t border-borderMuted">
+        <div class="text-[11px] font-bold text-[#c7bfb0] mb-1.5">ملف القاتل المتسلسل — التوقيعات المجمّعة عبر القضايا:</div>
+        <div id="skSignatureStrip" class="flex flex-wrap gap-2"></div>
+      </div>
+    </section>
+
+    <!-- ACTIVE CASE BRIEFING BAR -->
+    <section id="caseBriefingBar" class="paper-sheet p-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="space-y-1 max-w-3xl">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span id="briefCode" class="text-[11px] font-bold px-2 py-0.5 rounded-[2px] bg-ink text-paper typewriter-code">ملف #1</span>
+          <span id="briefLocation" class="text-xs font-bold px-2 py-0.5 rounded-[2px] bg-paperAged text-ink border border-[#b8ac95]">الموقع</span>
+          <span id="briefTod" class="text-xs font-bold px-2 py-0.5 rounded-[2px] bg-paperAged text-stampRed border border-[#b8ac95] typewriter-code">وقت الوفاة</span>
+        </div>
+        <h2 id="briefHeadline" class="text-base sm:text-xl font-bold text-ink">جاري تحميل القضية...</h2>
+        <p id="briefDesc" class="text-xs sm:text-sm text-inkMuted leading-relaxed"></p>
+      </div>
+      <div class="text-center shrink-0 bg-paperAged border border-[#b8ac95] rounded-[2px] px-4 py-2">
+        <div class="text-[11px] text-inkMuted font-bold">الأدلة الموثّقة</div>
+        <div id="briefCluesCount" class="text-lg font-bold text-stampRed typewriter-code">0 دليل</div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 1: CRIME SCENE ==================== -->
+    <section id="tab-scene" class="tab-section fade-in space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
+        <div class="lg:col-span-2 desk-panel p-3 sm:p-4 space-y-2">
+          <div class="flex items-center justify-between flex-wrap gap-2 px-1">
+            <h3 class="font-bold text-sm sm:text-base text-paper">مسرح الجريمة — <span id="sceneRoomName" class="text-[#d4b679]"></span></h3>
+            <span id="sceneHintNote" class="text-[11px] text-[#b3aa9b]">اضغط على الأرقام لفحص الأدلة المادية</span>
+          </div>
+          <div id="crimeSceneViewport" class="relative w-full aspect-[16/10] rounded-[2px] overflow-hidden border-2 border-borderMuted bg-deskDark select-none"></div>
+        </div>
+
+        <div class="paper-sheet p-4 sm:p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-[#bfb39b] pb-2.5">
+            <h3 class="font-bold text-ink text-sm sm:text-base">محضر الفحص الميداني</h3>
+            <span id="sceneFoundBadge" class="text-xs font-bold text-archGreen typewriter-code">0 / 5</span>
+          </div>
+          <div id="sceneInspectorBox" class="text-sm text-ink">
+            <div class="p-4 rounded-[2px] bg-paperAged border border-dashed border-[#a3967d] text-center text-xs sm:text-sm text-inkMuted">
+              اضغط على النقاط المرقّمة في مسرح الجريمة لجمع الأدلة وتثبيتها تلقائياً على سبورة التحقيق.
+            </div>
+          </div>
+          <div class="pt-2 border-t border-[#bfb39b]">
+            <p class="text-xs font-bold text-inkMuted mb-2">قائمة أدلة المسرح:</p>
+            <div id="sceneClueChips" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: SUSPECTS ==================== -->
+    <section id="tab-suspects" class="tab-section hidden fade-in space-y-4">
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <div>
+          <h3 id="suspectsSectionTitle" class="text-lg font-bold text-paper">ملفات المتهمين وفحص الصور</h3>
+          <p class="text-xs sm:text-sm text-[#b3aa9b]">اضغط <strong class="text-paper">"فحص الصورة"</strong> للتكبير والبحث عن تفاصيل بصرية، أو <strong class="text-paper">"استجواب"</strong> لمواجهتهم في غرفة التحقيق.</p>
+        </div>
+      </div>
+      <div id="suspectsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ==================== TAB 3: PHONE & DIGITAL LOGS ==================== -->
+    <section id="tab-phone" class="tab-section hidden fade-in space-y-4">
+      <div class="max-w-4xl mx-auto desk-panel p-3 sm:p-5 border-2 border-borderMuted">
+        <div class="flex items-center justify-between px-2 pb-3 border-b border-borderMuted text-xs text-[#b3aa9b]">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-archGreen"></span>
+            <span class="font-bold text-paper">تفريغ هاتف الضحية وسجلات الدخول الإلكترونية</span>
+          </div>
+          <span class="typewriter-code">LOG-ARCHIVE</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2 my-3 bg-deskDark p-1.5 rounded-[2px] border border-borderMuted">
+          <button id="phoneTab-chats" onclick="switchPhoneSub('chats')" class="py-2 rounded-[2px] text-xs sm:text-sm font-bold transition">الرسائل</button>
+          <button id="phoneTab-calls" onclick="switchPhoneSub('calls')" class="py-2 rounded-[2px] text-xs sm:text-sm font-bold transition">المكالمات</button>
+          <button id="phoneTab-access" onclick="switchPhoneSub('access')" class="py-2 rounded-[2px] text-xs sm:text-sm font-bold transition">سجل الدخول</button>
+        </div>
+        <div id="phoneBodyArea" class="min-h-[330px]"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: FORENSICS & FLOORPLAN ==================== -->
+    <section id="tab-forensics" class="tab-section hidden fade-in space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="paper-sheet p-5 space-y-4">
+          <div class="flex items-start justify-between gap-2 border-b-2 border-ink pb-3">
+            <div>
+              <span class="text-xs font-bold text-stampRed">دائرة الطب الشرعي والأدلة الجنائية</span>
+              <h3 class="text-xl font-bold text-ink">التقرير الجنائي الرسمي</h3>
+            </div>
+            <div class="official-stamp px-2.5 py-1 text-[11px] shrink-0">سري للغاية</div>
+          </div>
+          <div id="forensicBody" class="space-y-3 text-sm text-ink leading-relaxed"></div>
+        </div>
+
+        <div class="desk-panel p-5 space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2 border-b border-borderMuted pb-3">
+            <div>
+              <h3 class="text-xl font-bold text-paper">مخطط الموقع الهندسي</h3>
+              <p class="text-xs text-[#b3aa9b]">اضغط على أي غرفة لعرض تفاصيل التواجد ونقاط الكاميرات العمياء.</p>
+            </div>
+            <span id="mapLocTag" class="text-xs font-bold px-2.5 py-1 rounded-[2px] bg-panelMid text-paper border border-borderMuted"></span>
+          </div>
+          <div id="mapSvgWrap" class="rounded-[2px] overflow-hidden border border-borderMuted bg-deskDark p-2"></div>
+          <div id="mapRoomInfo" class="paper-sub p-3.5 text-xs sm:text-sm text-ink leading-relaxed">
+            اضغط على أي غرفة في المخطط لمعرفة تفاصيل التواجد والأقفال وقت الجريمة.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: INTERROGATION ROOM ==================== -->
+    <section id="tab-interrogation" class="tab-section hidden fade-in space-y-4">
+      <div class="desk-panel p-3">
+        <div class="text-xs font-bold text-[#b3aa9b] mb-2 px-1">اختر مشتبهاً به لإدخاله إلى غرفة الاستجواب:</div>
+        <div id="interroSuspectStrip" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
+      </div>
+
+      <div id="interroStage" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <div class="lg:col-span-4 paper-sheet p-4 sm:p-5 space-y-4">
+          <div class="flex items-center justify-between gap-2 border-b border-[#bfb39b] pb-2">
+            <div>
+              <h3 id="interroName" class="text-lg font-bold text-ink">-</h3>
+              <p id="interroRole" class="text-xs text-inkMuted font-bold">-</p>
+            </div>
+            <span id="interroEmotion" class="text-xs font-bold px-2 py-0.5 rounded-[2px] bg-paperAged border border-[#a89c84] text-ink">هادئ</span>
+          </div>
+
+          <div id="interroPortraitFrame" class="relative w-48 h-48 mx-auto rounded-[2px] overflow-hidden border-2 border-ink bg-[#d4cab5]">
+            <div id="interroPortraitSvg" class="w-full h-full"></div>
+            <div id="interroSlamOverlay" class="hidden absolute inset-0 bg-paper/90 flex items-center justify-center p-3">
+              <div class="official-stamp stamp-slam px-3 py-1.5 text-sm">مواجهة بالدليل!</div>
+            </div>
+          </div>
+
+          <div class="space-y-3 pt-2 border-t border-[#bfb39b]">
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-1">
+                <span class="text-ink">مؤشر التوتر</span>
+                <span id="stressText" class="text-stampRed typewriter-code">15%</span>
+              </div>
+              <div class="w-full h-2.5 bg-paperAged rounded-[2px] overflow-hidden border border-[#a89c84]">
+                <div id="stressBar" class="h-full bg-archGreen transition-all duration-300" style="width:15%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-1">
+                <span class="text-ink">مؤشر الصبر</span>
+                <span id="patienceText" class="text-penBlue typewriter-code">100%</span>
+              </div>
+              <div class="w-full h-2.5 bg-paperAged rounded-[2px] overflow-hidden border border-[#a89c84]">
+                <div id="patienceBar" class="h-full bg-penBlue transition-all duration-300" style="width:100%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-8 desk-panel flex flex-col h-[530px] overflow-hidden">
+          <div class="px-4 py-3 bg-panelMid border-b border-borderMuted flex items-center justify-between flex-wrap gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-stampRed"></span>
+              <span class="text-xs sm:text-sm font-bold text-paper">محضر جلسة الاستجواب المباشر</span>
+            </div>
+            <button onclick="toggleConfrontDrawer()" class="px-3 py-1.5 rounded-[2px] bg-stampRed hover:bg-[#a83232] text-paper text-xs font-bold transition">
+              تقديم دليل للمواجهة (<span id="confrontCount" class="typewriter-code">0</span>)
+            </button>
+          </div>
+
+          <div id="confrontDrawer" class="hidden bg-deskDark border-b border-borderMuted p-3 space-y-2 max-h-44 overflow-y-auto fade-in">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-paper">اختر دليلاً لمواجهة المتهم به:</span>
+              <button onclick="toggleConfrontDrawer()" class="text-[#b3aa9b] hover:text-paper font-bold px-1">&times;</button>
+            </div>
+            <div id="confrontGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+          </div>
+
+          <div id="interroFeed" class="flex-1 overflow-y-auto p-4 space-y-3 bg-deskDark"></div>
+
+          <div class="p-3 bg-panelMid border-t border-borderMuted space-y-2">
+            <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
+              <button onclick="askQuick('وين جنت بالضبط وقت الجريمة؟')" class="shrink-0 px-2.5 py-1 rounded-[2px] bg-panelDark hover:bg-borderMuted border border-borderMuted text-[11px] text-paper font-bold">وين جنت وقت الجريمة؟</button>
+              <button onclick="askQuick('شنو علاقتك بالضحية؟')" class="shrink-0 px-2.5 py-1 rounded-[2px] bg-panelDark hover:bg-borderMuted border border-borderMuted text-[11px] text-paper font-bold">شنو علاقتك بالضحية؟</button>
+              <button onclick="askQuick('شفت شي غريب أو شخص مريب؟')" class="shrink-0 px-2.5 py-1 rounded-[2px] bg-panelDark hover:bg-borderMuted border border-borderMuted text-[11px] text-paper font-bold">شفت شي غريب؟</button>
+              <button onclick="askQuick('شنو تعرف عن التوقيع أو السلاح؟')" class="shrink-0 px-2.5 py-1 rounded-[2px] bg-panelDark hover:bg-borderMuted border border-borderMuted text-[11px] text-paper font-bold">شنو تعرف عن التوقيع؟</button>
+              <button onclick="askQuick('ليش تكذب عليّ؟')" class="shrink-0 px-2.5 py-1 rounded-[2px] bg-panelDark hover:bg-borderMuted border border-borderMuted text-[11px] text-paper font-bold">ليش تكذب؟</button>
+            </div>
+            <form onsubmit="submitChat(event)" class="flex items-center gap-2">
+              <input id="interroInput" type="text" autocomplete="off" placeholder="اكتب سؤالك هنا (بالفصحى أو اللهجة العراقية)..."
+                class="flex-1 rounded-[2px] bg-deskDark border border-borderMuted focus:border-brass focus:outline-none px-3.5 py-2.5 text-xs sm:text-sm text-paper placeholder-[#7a7367]" />
+              <button id="interroSendBtn" type="submit" class="px-4 py-2.5 rounded-[2px] bg-penBlue hover:bg-[#375b78] text-paper font-bold text-xs sm:text-sm transition shrink-0">إرسال</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: INTERACTIVE EVIDENCE BOARD ==================== -->
+    <section id="tab-board" class="tab-section hidden fade-in space-y-3">
+      <div class="desk-panel p-3 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
+          <h3 class="font-bold text-paper text-sm sm:text-base ml-2">سبورة الأدلة والخيوط الحمراء</h3>
+          <button id="stringModeBtn" onclick="toggleStringMode()" class="px-3 py-1.5 rounded-[2px] bg-stampRed hover:bg-[#a83232] text-paper text-xs font-bold transition">
+            ربط بخيط أحمر: <span id="stringModeState">مغلق</span>
+          </button>
+          <button onclick="addStickyNote()" class="px-3 py-1.5 rounded-[2px] bg-stickyPaper hover:bg-[#d9c87a] text-ink border border-[#a8964c] text-xs font-bold transition">
+            + ملاحظة ورقية
+          </button>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <button onclick="autoArrangeBoard()" class="px-3 py-1.5 rounded-[2px] bg-panelMid hover:bg-borderMuted border border-borderMuted text-paper text-xs font-bold transition">
+            ترتيب تلقائي
+          </button>
+          <button onclick="clearBoardStrings()" class="px-3 py-1.5 rounded-[2px] bg-panelMid hover:bg-borderMuted border border-borderMuted text-[#d4a5a5] text-xs font-bold transition">
+            مسح الخيوط
+          </button>
+        </div>
+      </div>
+
+      <div id="boardHintBar" class="text-xs text-[#b3aa9b] px-1 flex flex-wrap items-center justify-between gap-2">
+        <span>اسحب الخلفية للتحريك، استخدم إصبعين للتكبير والتصغير، واضغط الدبوس (📌) على بطاقتين لربطهما بخيط أحمر.</span>
+        <span id="stringPendingBadge" class="hidden text-stickyPaper font-bold">اختر البطاقة الثانية لإكمال الخيط الأحمر...</span>
+      </div>
+
+      <div id="evidenceBoardCanvas" class="corkboard-surface relative w-full h-[66vh] min-h-[440px] sm:h-[620px] rounded-[2px] border-[6px] border-corkFrame overflow-hidden select-none">
+        <div id="boardFloatingControls" class="absolute bottom-3 left-3 z-50 flex items-center gap-1.5 bg-panelDark border border-borderMuted rounded-[3px] p-1.5 shadow-[2px_3px_0_rgba(0,0,0,0.5)]">
+          <button onclick="zoomBoard(0.2)" title="تكبير" class="w-9 h-9 rounded-[2px] bg-panelMid hover:bg-borderMuted text-paper font-bold text-base flex items-center justify-center border border-borderMuted">+</button>
+          <span id="boardZoomLabel" class="text-[11px] font-bold text-paper min-w-[42px] text-center typewriter-code">100%</span>
+          <button onclick="zoomBoard(-0.2)" title="تصغير" class="w-9 h-9 rounded-[2px] bg-panelMid hover:bg-borderMuted text-paper font-bold text-base flex items-center justify-center border border-borderMuted">−</button>
+          <div class="w-px h-6 bg-borderMuted mx-0.5"></div>
+          <button onclick="fitBoardView()" title="ملائمة الشاشة" class="px-2.5 h-9 rounded-[2px] bg-panelMid hover:bg-borderMuted border border-borderMuted text-[11px] font-bold text-paper">ملائمة</button>
+          <button id="boardFullscreenBtn" onclick="toggleBoardFullscreen()" title="ملء الشاشة" class="w-9 h-9 rounded-[2px] bg-stampRed hover:bg-[#a83232] text-paper font-bold text-sm flex items-center justify-center">⛶</button>
+        </div>
+
+        <div id="boardWorld" style="width:1800px; height:1200px; transform-origin: 0 0; position:absolute; top:0; left:0;">
+          <svg id="boardStringsSvg" width="1800" height="1200" viewBox="0 0 1800 1200" class="absolute inset-0 w-full h-full pointer-events-none z-10"></svg>
+          <div id="boardCardsLayer" class="absolute inset-0 w-full h-full z-20"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: ACCUSATION / SERIAL SHOWDOWN ==================== -->
+    <section id="tab-accuse" class="tab-section hidden fade-in space-y-4">
+      <div id="accuseMainContainer" class="max-w-4xl mx-auto"></div>
+    </section>
+  </main>
+
+  <!-- ==================== PORTRAIT ZOOM MODAL ==================== -->
+  <div id="zoomModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4">
+    <div class="paper-sheet max-w-md w-full p-5 space-y-4 fade-in">
+      <div class="flex items-center justify-between border-b border-[#bfb39b] pb-2.5">
+        <h3 id="zoomTitle" class="font-bold text-ink text-base">فحص صورة المتهم</h3>
+        <button onclick="closeZoomModal()" class="text-inkMuted hover:text-ink text-2xl font-bold px-2">&times;</button>
+      </div>
+      <div id="zoomSvgWrap" class="relative w-64 h-64 mx-auto rounded-[2px] overflow-hidden border-2 border-ink bg-[#d4cab5]"></div>
+      <div id="zoomInfoBox" class="paper-sub p-3.5 text-xs sm:text-sm text-ink leading-relaxed"></div>
+      <button onclick="closeZoomModal()" class="w-full py-2.5 rounded-[2px] bg-ink hover:bg-[#332f2a] text-paper font-bold text-sm">إغلاق الملف</button>
+    </div>
+  </div>
+
+  <!-- ==================== PROFILE, CAPTURED KILLERS & SAVE/RESTORE MODAL ==================== -->
+  <div id="profileModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4">
+    <div class="paper-sheet max-w-3xl w-full p-5 space-y-4 max-h-[90vh] flex flex-col fade-in">
+      <div class="flex items-center justify-between border-b-2 border-ink pb-3">
+        <div>
+          <h3 class="font-bold text-ink text-lg">ملف المحقق، سجل القتلة، والأرشفة</h3>
+          <p class="text-xs text-inkMuted">تقدمك محفوظ تلقائياً (سحابياً + محلياً + IndexedDB) ويمكنك تصدير نسخة احتياطية بأي وقت.</p>
+        </div>
+        <button onclick="closeProfileModal()" class="text-inkMuted hover:text-ink text-2xl font-bold px-2">&times;</button>
+      </div>
+
+      <div id="profileStatsRow" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center"></div>
+
+      <div class="flex-1 overflow-y-auto space-y-3 pr-1">
+        <h4 class="text-xs font-bold text-stampRed">سجل القتلة المتسلسلين المقبوض عليهم:</h4>
+        <div id="capturedKillersList" class="space-y-2"></div>
+
+        <div class="pt-3 border-t border-[#bfb39b] space-y-2.5">
+          <h4 class="text-xs font-bold text-ink">النسخ الاحتياطي ونقل الحفظ (يدوم لشهور وسنوات):</h4>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="copySaveCode()" class="px-3.5 py-2 rounded-[2px] bg-penBlue hover:bg-[#375b78] text-paper text-xs font-bold transition">
+              نسخ كود الاستعادة
+            </button>
+            <label class="px-3.5 py-2 rounded-[2px] bg-brass hover:bg-[#a37f3c] text-paper text-xs font-bold cursor-pointer transition">
+              استيراد ملف حفظ
+              <input type="file" accept=".json" onchange="importSaveFile(event)" class="hidden" />
+            </label>
+          </div>
+          <div class="flex gap-2">
+            <input id="importCodeInput" type="text" placeholder="أو الصق كود الاستعادة هنا..." class="flex-1 rounded-[2px] bg-paperCard border border-[#a89c84] px-3 py-2 text-xs text-ink focus:border-ink focus:outline-none" />
+            <button onclick="importSaveCode()" class="px-3.5 py-2 rounded-[2px] bg-ink hover:bg-[#332f2a] text-paper text-xs font-bold">استعادة</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between pt-3 border-t border-[#bfb39b]">
+        <button onclick="openResetConfirm()" class="px-3 py-1.5 rounded-[2px] bg-stampRed hover:bg-[#a83232] text-paper text-xs font-bold">تصفير كل التقدم</button>
+        <button onclick="closeProfileModal()" class="px-4 py-2 rounded-[2px] bg-ink hover:bg-[#332f2a] text-paper text-xs font-bold">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CUSTOM CONFIRM RESET MODAL ==================== -->
+  <div id="resetConfirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4">
+    <div class="paper-sheet max-w-sm w-full p-5 space-y-4 text-center fade-in">
+      <div class="official-stamp inline-block px-3 py-1 text-sm">تحذير أرشيفي</div>
+      <h3 class="font-bold text-ink text-lg">هل أنت متأكد من تصفير التقدم؟</h3>
+      <p class="text-xs text-inkMuted leading-relaxed">سيتم مسح جميع النقاط وسجل القتلة المتسلسلين وسبورة الأدلة والبدء من المستوى الأول.</p>
+      <div class="flex items-center justify-center gap-2 pt-2">
+        <button onclick="executeFullReset()" class="px-4 py-2 rounded-[2px] bg-stampRed hover:bg-[#a83232] text-paper text-xs font-bold">نعم، تصفير الكل</button>
+        <button onclick="closeResetConfirm()" class="px-4 py-2 rounded-[2px] bg-paperAged border border-[#a89c84] text-ink text-xs font-bold">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN GAME ENGINE ==================== -->
+  <script>
+    // =========================================================================
+    // 1. REALISTIC ANALOG WEB AUDIO ENGINE (NO EXTERNAL FILES, iOS/ANDROID SAFE)
+    // =========================================================================
+    const AUDIO_PREF_KEY = 'shadow_hunt_audio_prefs_v1';
+
+    const SoundEngine = {
+      ctx: null,
+      muted: false,
+      rainOn: false,
+      rainNodes: null,
+
+      loadPrefs() {
+        try {
+          const raw = localStorage.getItem(AUDIO_PREF_KEY);
+          if (raw) {
+            const p = JSON.parse(raw);
+            this.muted = !!p.muted;
+          }
+        } catch (e) {}
+        this.updateButtons();
+      },
+
+      savePrefs() {
+        try { localStorage.setItem(AUDIO_PREF_KEY, JSON.stringify({ muted: this.muted })); } catch (e) {}
+        this.updateButtons();
+      },
+
+      updateButtons() {
+        const sBtn = document.getElementById('soundToggleBtn');
+        const rBtn = document.getElementById('rainToggleBtn');
+        if (sBtn) sBtn.textContent = this.muted ? '🔇' : '🔊';
+        if (rBtn) {
+          rBtn.className = this.rainOn
+            ? 'px-2.5 py-1.5 rounded-[3px] bg-forensicBlue border border-brassLight/60 text-parchment text-xs font-bold transition'
+            : 'px-2.5 py-1.5 rounded-[3px] bg-desk hover:bg-deskLight border border-deskBorder text-xs font-bold text-stone-400 transition';
+        }
+      },
+
+      unlock() {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) this.ctx = new AC();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+        return this.ctx;
+      },
+
+      getCtx() {
+        if (this.muted) return null;
+        return this.unlock();
+      },
+
+      createNoiseBuffer(ctx, durationSec) {
+        const len = Math.floor(ctx.sampleRate * durationSec);
+        const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        let lastOut = 0;
+        for (let i = 0; i < len; i++) {
+          const white = Math.random() * 2 - 1;
+          lastOut = (lastOut + 0.06 * white) / 1.06;
+          data[i] = lastOut * 2.5;
+        }
+        return buf;
+      },
+
+      playPageFlip() {
+        const ctx = this.getCtx(); if (!ctx) return;
+        const now = ctx.currentTime;
+        const src = ctx.createBufferSource();
+        src.buffer = this.createNoiseBuffer(ctx, 0.12);
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(900, now);
+        filter.frequency.exponentialRampToValueAtTime(2200, now + 0.11);
+        filter.Q.value = 1.4;
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(0.11, now + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+        src.connect(filter); filter.connect(g); g.connect(ctx.destination);
+        src.start(now); src.stop(now + 0.13);
+      },
+
+      playPinClick() {
+        const ctx = this.getCtx(); if (!ctx) return;
+        const now = ctx.currentTime;
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'triangle';
+        o.frequency.setValueAtTime(340, now);
+        o.frequency.exponentialRampToValueAtTime(95, now + 0.045);
+        g.gain.setValueAtTime(0.14, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(now); o.stop(now + 0.055);
+      },
+
+      playStringSnap() {
+        const ctx = this.getCtx(); if (!ctx) return;
+        const now = ctx.currentTime;
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(260, now);
+        o.frequency.exponentialRampToValueAtTime(520, now + 0.06);
+        g.gain.setValueAtTime(0.1, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(now); o.stop(now + 0.085);
+      },
+
+      playStickyNote() {
+        const ctx = this.getCtx(); if (!ctx) return;
+        const now = ctx.currentTime;
+        const src = ctx.createBufferSource();
+        src.buffer = this.createNoiseBuffer(ctx, 0.08);
+        const f = ctx.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 1800;
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.08, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+        src.connect(f); f.connect(g); g.connect(ctx.destination);
+        src.start(now); src.stop(now + 0.09);
+      },
+
+      playSoftTick() {
+        const ctx = this.getCtx(); if (!ctx) return;
+        const now = ctx.currentTime;
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(780, now);
+        o.frequency.exponentialRampToValueAtTime(320, now + 0.025);
+        g.gain.setValueAtTime(0.06, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(now); o.stop(now + 0.035);
+      },
+
+      playClueFound() {
+        const ctx = this.getCtx(); if (!ctx) return;
+        const now = ctx.currentTime;
+        [392, 493.88].forEach((freq, i) => {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'triangle';
+          o.frequency.setValueAtTime(freq, now + i * 0.08);
+          g.gain.setValueAtTime(0.09, now + i * 0.08);
+          g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.24);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(now + i * 0.08); o.stop(now + i * 0.08 + 0.25);
+        });
+      },
+
+      playCameraShutter() {
+        const ctx = this.getCtx(); if (!ctx) return;
+        const now = ctx.currentTime;
+        [0, 0.045].forEach((t, idx) => {
+          const src = ctx.createBufferSource();
+          src.buffer = this.createNoiseBuffer(ctx, 0.035);
+          const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = idx === 0 ? 2400 : 1600;
+          const g = ctx.createGain();
+          g.gain.setValueAtTime(0.12, now + t);
+          g.gain.exponentialRampToValueAtTime(0.001, now + t + 0.035);
+          src.connect(f); f.connect(g); g.connect(ctx.destination);
+          src.start(now + t); src.stop(now + t + 0.04);
+        });
+      },
+
+      playTypewriter() {
+        const ctx = this.getCtx(); if (!ctx) return;
+        const now = ctx.currentTime;
+        [0, 0.055, 0.11].forEach((t) => {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'square';
+          o.frequency.setValueAtTime(1100 + Math.random() * 250, now + t);
+          o.frequency.exponentialRampToValueAtTime(220, now + t + 0.02);
+          g.gain.setValueAtTime(0.04, now + t);
+          g.gain.exponentialRampToValueAtTime(0.001, now + t + 0.025);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(now + t); o.stop(now + t + 0.03);
+        });
+      },
+
+      playEvidenceSlam() {
+        const ctx = this.getCtx(); if (!ctx) return;
+        const now = ctx.currentTime;
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(150, now);
+        o.frequency.exponentialRampToValueAtTime(42, now + 0.14);
+        g.gain.setValueAtTime(0.28, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(now); o.stop(now + 0.17);
+        this.playPageFlip();
+      },
+
+      playTensionPulse() {
+        const ctx = this.getCtx(); if (!ctx) return;
+        const now = ctx.currentTime;
+        [0, 0.2].forEach((t) => {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'sine';
+          o.frequency.setValueAtTime(76, now + t);
+          o.frequency.exponentialRampToValueAtTime(36, now + t + 0.14);
+          g.gain.setValueAtTime(0.2, now + t);
+          g.gain.exponentialRampToValueAtTime(0.001, now + t + 0.16);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(now + t); o.stop(now + t + 0.17);
+        });
+      },
+
+      playLawyerSlam() {
+        const ctx = this.getCtx(); if (!ctx) return;
+        const now = ctx.currentTime;
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'triangle';
+        o.frequency.setValueAtTime(130, now);
+        o.frequency.exponentialRampToValueAtTime(55, now + 0.22);
+        g.gain.setValueAtTime(0.22, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(now); o.stop(now + 0.25);
+      },
+
+      playCaseSolved() {
+        const ctx = this.getCtx(); if (!ctx) return;
+        const now = ctx.currentTime;
+        const thud = ctx.createOscillator(), tg = ctx.createGain();
+        thud.type = 'sine';
+        thud.frequency.setValueAtTime(120, now);
+        thud.frequency.exponentialRampToValueAtTime(38, now + 0.15);
+        tg.gain.setValueAtTime(0.3, now);
+        tg.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
+        thud.connect(tg); tg.connect(ctx.destination);
+        thud.start(now); thud.stop(now + 0.18);
+        [261.63, 329.63, 392.0, 493.88].forEach((freq, i) => {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'triangle';
+          o.frequency.setValueAtTime(freq, now + 0.14 + i * 0.06);
+          g.gain.setValueAtTime(0.08, now + 0.14 + i * 0.06);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.95);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(now + 0.14 + i * 0.06); o.stop(now + 1.0);
+        });
+      },
+
+      playCaseFailed() {
+        const ctx = this.getCtx(); if (!ctx) return;
+        const now = ctx.currentTime;
+        [196, 155.56].forEach((freq, i) => {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'sawtooth';
+          o.frequency.setValueAtTime(freq, now + i * 0.14);
+          const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 500;
+          g.gain.setValueAtTime(0.09, now + i * 0.14);
+          g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.14 + 0.25);
+          o.connect(f); f.connect(g); g.connect(ctx.destination);
+          o.start(now + i * 0.14); o.stop(now + i * 0.14 + 0.27);
+        });
+      },
+
+      playSerialAlert() {
+        const ctx = this.getCtx(); if (!ctx) return;
+        const now = ctx.currentTime;
+        [146.83, 155.56, 110].forEach((freq, i) => {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'triangle';
+          o.frequency.setValueAtTime(freq, now + i * 0.12);
+          g.gain.setValueAtTime(0.11, now + i * 0.12);
+          g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.12 + 0.45);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(now + i * 0.12); o.stop(now + i * 0.12 + 0.48);
+        });
+      },
+
+      toggleRain() {
+        const ctx = this.unlock();
+        if (!ctx) return;
+        if (this.rainOn && this.rainNodes) {
+          const now = ctx.currentTime;
+          this.rainNodes.gain.gain.cancelScheduledValues(now);
+          this.rainNodes.gain.gain.setValueAtTime(this.rainNodes.gain.gain.value, now);
+          this.rainNodes.gain.gain.linearRampToValueAtTime(0.0001, now + 0.6);
+          const oldNodes = this.rainNodes;
+          setTimeout(() => { try { oldNodes.src.stop(); } catch (e) {} }, 650);
+          this.rainNodes = null;
+          this.rainOn = false;
+          this.updateButtons();
+          showToast('تم إيقاف صوت المطر');
+        } else {
+          const buf = this.createNoiseBuffer(ctx, 3.0);
+          const src = ctx.createBufferSource();
+          src.buffer = buf;
+          src.loop = true;
+          const lp = ctx.createBiquadFilter();
+          lp.type = 'lowpass';
+          lp.frequency.value = 680;
+          const hp = ctx.createBiquadFilter();
+          hp.type = 'highpass';
+          hp.frequency.value = 180;
+          const gain = ctx.createGain();
+          const now = ctx.currentTime;
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(0.045, now + 1.0);
+          src.connect(lp); lp.connect(hp); hp.connect(gain); gain.connect(ctx.destination);
+          src.start(now);
+          this.rainNodes = { src, gain };
+          this.rainOn = true;
+          this.updateButtons();
+          showToast('🌧️ تم تشغيل صوت المطر الخفيف');
+        }
+      },
+
+      pinClick() { this.playPinClick(); },
+      paperRustle() { this.playPageFlip(); },
+      alertChime() { this.playClueFound(); },
+      heartbeat() { this.playTensionPulse(); }
+    };
+
+    const SoundFX = SoundEngine;
+
+    ['click', 'touchstart', 'keydown'].forEach(ev => {
+      window.addEventListener(ev, () => SoundEngine.unlock(), { once: true, passive: true });
+    });
+
+    function toggleSound() {
+      SoundEngine.muted = !SoundEngine.muted;
+      SoundEngine.savePrefs();
+      if (!SoundEngine.muted) SoundEngine.playSoftTick();
+      showToast(SoundEngine.muted ? 'تم كتم المؤثرات الصوتية' : 'تم تفعيل المؤثرات الصوتية');
+    }
+
+    function toggleRain() {
+      SoundEngine.toggleRain();
+    }
+
+    // =========================================================================
+    // 2. DUAL PERSISTENCE (LocalStorage + IndexedDB)
+    // =========================================================================
+    const LS_KEY = 'shadow_hunt_save_v1';
+    const IDB_NAME = 'ShadowHuntDetectiveDB';
+    const IDB_STORE = 'saves';
+
+    const IDBHelper = {
+      open() {
+        return new Promise((resolve) => {
+          try {
+            const req = indexedDB.open(IDB_NAME, 1);
+            req.onupgradeneeded = () => req.result.createObjectStore(IDB_STORE);
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => resolve(null);
+          } catch (e) { resolve(null); }
+        });
+      },
+      async save(data) {
+        const db = await this.open(); if (!db) return;
+        try {
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).put(data, 'main');
+        } catch (e) {}
+      },
+      async load() {
+        const db = await this.open(); if (!db) return null;
+        return new Promise((resolve) => {
+          try {
+            const tx = db.transaction(IDB_STORE, 'readonly');
+            const req = tx.objectStore(IDB_STORE).get('main');
+            req.onsuccess = () => resolve(req.result || null);
+            req.onerror = () => resolve(null);
+          } catch (e) { resolve(null); }
+        });
+      }
+    };
+
+    function createDefaultSave() {
+      return {
+        version: 1,
+        lastPlayed: 0,
+        xp: 0,
+        normalCaseCounter: 0,
+        normalSolved: 0,
+        playedNormalSeeds: [],
+        locationQueue: [],
+        serialCampaign: {
+          level: 1,
+          activeKiller: null,
+          capturedKillers: []
+        }
+      };
+    }
+
+    let saveData = createDefaultSave();
+
+    function flashAutoSave() {
+      const badge = document.getElementById('autoSaveBadge');
+      if (!badge) return;
+      badge.textContent = 'جاري الحفظ...';
+      setTimeout(() => { badge.textContent = 'تم الحفظ التلقائي ✓'; }, 400);
+    }
+
+    function persistAll() {
+      saveData.lastPlayed = Date.now();
+      try { localStorage.setItem(LS_KEY, JSON.stringify(saveData)); } catch (e) {}
+      IDBHelper.save(saveData);
+      flashAutoSave();
+    }
+
+    async function loadPersistentSave() {
+      let localObj = null;
+      try {
+        const raw = localStorage.getItem(LS_KEY);
+        if (raw) localObj = JSON.parse(raw);
+      } catch (e) {}
+      const idbObj = await IDBHelper.load();
+      const candidates = [localObj, idbObj].filter(Boolean);
+      if (candidates.length === 0) return { data: createDefaultSave(), returning: false };
+      candidates.sort((a, b) => (b.lastPlayed || 0) - (a.lastPlayed || 0));
+      return { data: { ...createDefaultSave(), ...candidates[0] }, returning: true };
+    }
+
+    // =========================================================================
+    // 3. DATA POOLS (12 LOCATIONS, 16 PERSONAS, SERIAL KILLER TRAIT AXES)
+    // =========================================================================
+    const LOCATIONS = [
+      { id: 'mansion', name: 'القصر القديم', room: 'مكتب ومكتبة القصر', theme: { wall: '#1a1524', floor: '#221611', accent: '#f59e0b' }, rooms: ['مكتب القصر (مسرح الجريمة)', 'قاعة المكتبة', 'الصالة الرئيسية', 'المطبخ والدرج الخلفي'], access: 'قفل البطاقة الذكية للجناح العلوي' },
+      { id: 'hotel', name: 'الفندق الفاخر', room: 'الجناح الملكي (البنتهاوس)', theme: { wall: '#131d2d', floor: '#27171e', accent: '#f59e0b' }, rooms: ['الجناح الملكي (مسرح الجريمة)', 'الشرفة البانورامية', 'ممر المصاعد الخاص', 'صالة الاستقبال'], access: 'سجل بطاقات غرف الفندق' },
+      { id: 'train', name: 'القطار الليلي', room: 'مقصورة كبار الشخصيات', theme: { wall: '#1f1713', floor: '#19100c', accent: '#d97706' }, rooms: ['مقصورة الشخصيات (مسرح الجريمة)', 'عربة الطعام', 'عربة الصالون', 'مقصورة المراقب'], access: 'سجل أقفال المقصورات الليلية' },
+      { id: 'museum', name: 'المتحف الوطني', room: 'القاعة الملكية للآثار', theme: { wall: '#121c21', floor: '#1d2327', accent: '#f59e0b' }, rooms: ['القاعة الملكية (مسرح الجريمة)', 'غرفة ترميم الآثار', 'بهو التماثيل', 'غرفة المراقبة'], access: 'بوابة الحساسات والبطاقة الأمنية' },
+      { id: 'yacht', name: 'اليخت الخاص', room: 'المقصورة الرئيسية والسطح', theme: { wall: '#0e1e2d', floor: '#281b11', accent: '#38bdf8' }, rooms: ['المقصورة الرئيسية (مسرح الجريمة)', 'سطح اليخت المفتوح', 'غرفة القيادة', 'صالة الضيوف'], access: 'نظام الدخول الرقمي للمقصورة' },
+      { id: 'lab', name: 'المختبر السري', room: 'غرفة الخزنة الحيوية', theme: { wall: '#0d1c23', floor: '#131f28', accent: '#10b981' }, rooms: ['غرفة الخزنة (مسرح الجريمة)', 'معمل التحاليل', 'غرفة التعقيم', 'مكتب أمن المختبر'], access: 'ماسح البصمة والبطاقة البيومترية' },
+      { id: 'opera', name: 'دار الأوبرا', room: 'غرفة النجوم الخلفية', theme: { wall: '#231017', floor: '#1e1311', accent: '#f59e0b' }, rooms: ['غرفة النجوم (مسرح الجريمة)', 'خشبة المسرح', 'مخزن الأزياء', 'شرفة الضيوف'], access: 'سجل بوابة الكواليس الإلكترونية' },
+      { id: 'tech', name: 'شركة التقنية', room: 'مكتب الرئيس التنفيذي', theme: { wall: '#101726', floor: '#172133', accent: '#60a5fa' }, rooms: ['مكتب الرئيس (مسرح الجريمة)', 'غرفة الخوادم', 'قاعة الاجتماعات', 'ممر المصعد'], access: 'سجل شارات الموظفين (RFID)' },
+      { id: 'restaurant', name: 'المطعم الراقي', room: 'التراس الملكي الخاص', theme: { wall: '#1b141b', floor: '#211815', accent: '#f59e0b' }, rooms: ['التراس الملكي (مسرح الجريمة)', 'المطبخ الرئيسي', 'قاعة العشاء', 'مخزن المؤن'], access: 'سجل قفل باب التراس الخاص' },
+      { id: 'hospital', name: 'المستشفى الخاص', room: 'جناح رئيس الجراحين', theme: { wall: '#0f1c25', floor: '#19252f', accent: '#38bdf8' }, rooms: ['مكتب الجراحين (مسرح الجريمة)', 'صيدلية الطوارئ', 'محطة التمريض', 'ممر العمليات'], access: 'سجل بطاقات جناح الأطباء' },
+      { id: 'library', name: 'مكتبة الجامعة', room: 'جناح المخطوطات النادرة', theme: { wall: '#1b1611', floor: '#231912', accent: '#d97706' }, rooms: ['جناح المخطوطات (مسرح الجريمة)', 'قاعة المطالعة', 'الأرشيف الرقمي', 'قبو الكتب'], access: 'سجل بوابة جناح المخطوطات' },
+      { id: 'studio', name: 'استوديو السينما', room: 'الاستوديو رقم 4', theme: { wall: '#14151b', floor: '#1b1c23', accent: '#f43f5e' }, rooms: ['الاستوديو رقم 4 (مسرح الجريمة)', 'غرفة المونتاج', 'مخزن الإضاءة', 'الساحة الخارجية'], access: 'سجل بوابة الاستوديو الجانبية' }
+    ];
+
+    const PERSONAS = [
+      { id: 'p1', name: 'طارق العزاوي', role: 'شريك أعمال', gender: 'm', skin: '#d9ad8b', hair: '#1e293b', outfit: '#1e3a5f', secret: 'غارق بالديون السرية' },
+      { id: 'p2', name: 'د. سلمى الهاشمي', role: 'خبيرة أثرية', gender: 'f', skin: '#e6bda0', hair: '#2c1b18', outfit: '#4c1d95', secret: 'كانت تنسخ وثائق سرية' },
+      { id: 'p3', name: 'كريم النجار', role: 'السكرتير الشخصي', gender: 'm', skin: '#d4a373', hair: '#0f172a', outfit: '#1f2937', secret: 'يختلس مبالغ من الحسابات' },
+      { id: 'p4', name: 'ليلى المنصور', role: 'محامية ومستشارة', gender: 'f', skin: '#e8c1a5', hair: '#3b1c26', outfit: '#7f1d1d', secret: 'نزاع قانوني قديم مع الضحية' },
+      { id: 'p5', name: 'رعد السالم', role: 'مدير الأمن', gender: 'm', skin: '#c69370', hair: '#334155', outfit: '#1e293b', secret: 'تغاضى عن ثغرة أمنية سابقة' },
+      { id: 'p6', name: 'نور الهدى', role: 'صحفية استقصائية', gender: 'f', skin: '#e5b89b', hair: '#1e1b18', outfit: '#065f46', secret: 'تسللت بحثاً عن سبق صحفي' },
+      { id: 'p7', name: 'زياد الخالدي', role: 'مهندس تقني', gender: 'm', skin: '#dbb08e', hair: '#111827', outfit: '#312e81', secret: 'كان يبحث عن ملفات محذوفة' },
+      { id: 'p8', name: 'مريم الدليمي', role: 'مساعدة إدارية', gender: 'f', skin: '#e6be9e', hair: '#271c19', outfit: '#831843', secret: 'علاقة سرية مع منافس للضحية' },
+      { id: 'p9', name: 'فارس العبيدي', role: 'تاجر ومستثمر', gender: 'm', skin: '#cfa07e', hair: '#3f2e26', outfit: '#3f3f46', secret: 'صفقته الأخيرة على وشك الانهيار' },
+      { id: 'p10', name: 'د. عمر الراوي', role: 'طبيب خاص', gender: 'm', skin: '#ddb292', hair: '#475569', outfit: '#1e3a8a', secret: 'أخطأ في وصفة طبية سابقة' },
+      { id: 'p11', name: 'رنا التميمي', role: 'مهندسة ديكور', gender: 'f', skin: '#eac3a6', hair: '#451a03', outfit: '#78350f', secret: 'لديها خلاف مالي مع المالك' },
+      { id: 'p12', name: 'سامر الجبوري', role: 'محاسب مالي', gender: 'm', skin: '#d2a280', hair: '#1e293b', outfit: '#0f172a', secret: 'يزوّر الفواتير الضريبية' },
+      { id: 'p13', name: 'هند الشمري', role: 'ناقدة فنية', gender: 'f', skin: '#e3b99b', hair: '#1f1614', outfit: '#155e75', secret: 'تخفي هوية ممولها الحقيقي' },
+      { id: 'p14', name: 'باسل الكبيسي', role: 'طاهٍ ومشرف ضيافة', gender: 'm', skin: '#cc9b78', hair: '#262626', outfit: '#334155', secret: 'كان مهدداً بالطرد من العمل' },
+      { id: 'p15', name: 'دانة الحسيني', role: 'وريثة ثرية', gender: 'f', skin: '#e8c2a8', hair: '#3b2314', outfit: '#581c87', secret: 'تخفي وصية معدّلة' },
+      { id: 'p16', name: 'وليد الصالح', role: 'مخرج وثائقي', gender: 'm', skin: '#d4a482', hair: '#18181b', outfit: '#14532d', secret: 'صوّر لقاءات سرية بدون إذن' }
+    ];
+
+    const VICTIMS = [
+      'الأستاذ منصور العزاوي', 'الدكتور جمال الرفاعي', 'السيدة نادية الكيلاني',
+      'المهندس حسام التكريتي', 'البروفيسور فؤاد البصري', 'الأستاذة لمى القيسي',
+      'الموسيقار رامي السعدون', 'الكابتن حيدر الملاح'
+    ];
+
+    const NORMAL_SCENARIOS = [
+      { id: 'scratch', trait: 'scratch', sceneTitle: 'خدش دفاعي وقطرة دم', sceneDesc: 'أثر مقاومة حديث تحت أظافر الضحية يؤكد إصابة القاتل بخدش واضح ووضع ضمادة على معصمه.', zoomDesc: 'ضمادة طبية بيضاء حديثة على المعصم تخفي خدشاً عميقاً!', proofText: 'الدليل البصري: الضمادة الطبية الحديثة في صورة القاتل تطابق أثر المقاومة بالمسرح.' },
+      { id: 'stain', trait: 'stain', sceneTitle: 'زجاجة حبر أخضر زمردي', sceneDesc: 'انكسرت زجاجة حبر أخضر زمردي نادر أثناء العراك وسال الحبر على الأرض.', zoomDesc: 'بقعة واضحة من الحبر الأخضر الزمردي النادر على طرف كُم قميصه!', proofText: 'الدليل البصري: بقعة الحبر الأخضر الزمردي على كُم القاتل في صورته.' },
+      { id: 'tornScarf', trait: 'tornScarf', sceneTitle: 'قطعة قماش قرمزية ممزقة', sceneDesc: 'انتزع الضحية قطعة قماش قرمزية من وشاح القاتل لحظة الهجوم.', zoomDesc: 'تمزّق واضح في طرف الوشاح القرمزي يطابق القطعة المعثور عليها!', proofText: 'الدليل البصري: الوشاح القرمزي الممزق في صورة القاتل المطابق للقطعة بالمسرح.' }
+    ];
+
+    const SK_CODENAMES = ['شبح الساعة', 'عازف الظلال', 'صائد البدر', 'العنكبوت القرمزي', 'الرسام الصامت', 'ظل المرايا', 'سيد الألغاز'];
+    const SK_TIERS = [
+      { min: 1, name: 'مبتدئ', casesRange: [2, 3], lineup: 4, patience: 100, redHerrings: false, subtleHotspots: false },
+      { min: 2, name: 'متمرس', casesRange: [3, 4], lineup: 5, patience: 85, redHerrings: true, subtleHotspots: false },
+      { min: 3, name: 'داهية', casesRange: [4, 5], lineup: 6, patience: 75, redHerrings: true, subtleHotspots: true },
+      { min: 4, name: 'شبح', casesRange: [4, 6], lineup: 7, patience: 65, redHerrings: true, subtleHotspots: true },
+      { min: 5, name: 'أسطوري', casesRange: [5, 6], lineup: 7, patience: 60, redHerrings: true, subtleHotspots: true }
+    ];
+
+    const SK_TRAIT_AXES = [
+      {
+        key: 'handedness', label: 'اليد المهيمنة',
+        values: [
+          { val: 'أعسر (اليد اليسرى)', clueTitle: 'أثر ضربة باليد اليسرى', clueDesc: 'التحليل الجنائي يؤكد أن القاتل المتسلسل أعسر ويستخدم يده اليسرى بقوة.' },
+          { val: 'أيمن (اليد اليمنى)', clueTitle: 'أثر ضربة باليد اليمنى', clueDesc: 'التحليل الجنائي يؤكد أن القاتل المتسلسل يستخدم يده اليمنى بزاوية حادة.' }
+        ]
+      },
+      {
+        key: 'accessory', label: 'علامة بصرية مميزة',
+        values: [
+          { val: 'نظارات طبية بإطار فضي', clueTitle: 'شظية عدسة نظارة فضية', clueDesc: 'عُثر على قطعة صغيرة من إطار نظارة فضية — القاتل المتسلسل يرتدي نظارات طبية.' },
+          { val: 'ندبة قديمة أسفل العين', clueTitle: 'شهادة مرعبة عن ندبة', clueDesc: 'لمح شاهد هارب ملامح القاتل المتسلسل وأكد وجود ندبة واضحة أسفل عينه.' },
+          { val: 'وشاح قرمزي مميز', clueTitle: 'خيط من وشاح قرمزي فاخر', clueDesc: 'عُثر على خيط حريري قرمزي نادر يرتديه القاتل المتسلسل دائماً.' }
+        ]
+      },
+      {
+        key: 'callingCard', label: 'التوقيع السري',
+        values: [
+          { val: 'بطاقة ساعة متوقفة', clueTitle: 'بطاقة التوقيع: الساعة المتوقفة', clueDesc: 'ترك القاتل بطاقة سوداء مرسوم عليها ساعة متوقفة، وهو توقيع شخص مهووس بالوقت.' },
+          { val: 'عقدة بحرية نادرة', clueTitle: 'توقيع: العقدة البحرية النادرة', clueDesc: 'ربط القاتل مسرح الجريمة بعقدة بحرية متقنة لا يتقنها إلا أصحاب الخلفية البحرية.' },
+          { val: 'شفرة موسيقية مشفرة', clueTitle: 'رسالة مشفرة بنوتة موسيقية', clueDesc: 'أُرسلت رسالة مشفرة لهاتف الضحية تحتوي رموزاً موسيقية — القاتل لديه خلفية موسيقية.' }
+        ]
+      },
+      {
+        key: 'trace', label: 'الأثر الكيميائي',
+        values: [
+          { val: 'عطر العود الملكي النادر', clueTitle: 'أثر عطر العود الملكي', clueDesc: 'رصد المختبر الجنائي تركيزاً لعطر العود الملكي النادر في مكان الجريمة.' },
+          { val: 'حبر أخضر زمردي', clueTitle: 'بصمة الحبر الأخضر الزمردي', clueDesc: 'ترك القاتل أثراً دقيقاً من الحبر الأخضر الزمردي النادر على دليل الجريمة.' },
+          { val: 'غبار طباشير أبيض', clueTitle: 'أثر غبار طباشير أكاديمي', clueDesc: 'كشف الفحص وجود غبار طباشير أبيض ناعم يرتبط ببيئة التدريس والأكاديميا.' }
+        ]
+      },
+      {
+        key: 'watch', label: 'ساعة المعصم',
+        values: [
+          { val: 'ساعة ذهبية كلاسيكية', clueTitle: 'توقيع: انعكاس ساعة ذهبية', clueDesc: 'أفاد شاهد أن القاتل كان يرتدي ساعة ذهبية كلاسيكية لامعة.' },
+          { val: 'بدون ساعة معصم', clueTitle: 'تفصيل: معصم خالٍ من الساعة', clueDesc: 'أكدت اللقطة الضبابية أن القاتل لا يرتدي أي ساعة في معصمه.' }
+        ]
+      },
+      {
+        key: 'phrase', label: 'العبارة المشفرة',
+        values: [
+          { val: 'الظلال لا تنسى', clueTitle: 'عبارة مشفرة: "الظلال لا تنسى"', clueDesc: 'وُجدت عبارة "الظلال لا تنسى" محفورة بدقة، وهي نفس العبارة المذكورة في ملف أحد المشتبهين.' },
+          { val: 'الحساب مؤجل', clueTitle: 'عبارة مشفرة: "الحساب مؤجل"', clueDesc: 'ترك القاتل رسالة قصيرة بعنوان "الحساب مؤجل" على هاتف الضحية.' }
+        ]
+      }
+    ];
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+    function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+    function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+    function getRank(xp) {
+      if (xp >= 1500) return 'أسطورة الظلال 🏆';
+      if (xp >= 900) return 'رئيس المباحث 🎖️';
+      if (xp >= 450) return 'مفتش جنائي 🕵️';
+      if (xp >= 150) return 'محقق ميداني 🔎';
+      return 'متدرب 📋';
+    }
+    function getTierConfig(level) {
+      return SK_TIERS[Math.min(level - 1, SK_TIERS.length - 1)];
+    }
+
+    // =========================================================================
+    // 4. PROCEDURAL GENERATORS (NORMAL MODE + SERIAL KILLER CAMPAIGN)
+    // =========================================================================
+    function pullLocation() {
+      if (!saveData.locationQueue || saveData.locationQueue.length === 0) {
+        saveData.locationQueue = shuffle(LOCATIONS.map(l => l.id));
+      }
+      const id = saveData.locationQueue.shift();
+      return LOCATIONS.find(l => l.id === id) || LOCATIONS[0];
+    }
+
+    function generateNormalCase() {
+      const loc = pullLocation();
+      let victim, pool, killer, scenario, seed;
+      let guard = 0;
+      do {
+        victim = pick(VICTIMS);
+        pool = shuffle(PERSONAS).slice(0, Math.random() > 0.45 ? 5 : 4);
+        killer = pool[0];
+        scenario = pick(NORMAL_SCENARIOS);
+        seed = `${loc.id}-${killer.id}-${scenario.id}-${victim}`;
+        guard++;
+      } while (saveData.playedNormalSeeds.includes(seed) && guard < 25);
+
+      saveData.normalCaseCounter += 1;
+      if (!saveData.playedNormalSeeds.includes(seed)) {
+        saveData.playedNormalSeeds.push(seed);
+        if (saveData.playedNormalSeeds.length > 250) saveData.playedNormalSeeds.shift();
+      }
+
+      const tod = `${pick([9, 10, 11])}:${pick([14, 18, 24, 29])} مساءً`;
+      const beforeTod = 'قبل الجريمة بـ 8 دقائق';
+      const alibiRooms = loc.rooms.slice(1);
+      const killerFakeRoom = alibiRooms[0];
+
+      const suspects = shuffle(pool).map((p, idx) => {
+        const isKiller = p.id === killer.id;
+        const room = isKiller ? killerFakeRoom : alibiRooms[idx % alibiRooms.length];
+        return {
+          ...p, isKiller, visualTrait: isKiller ? scenario.trait : 'clean',
+          claimedRoom: room, alibi: `كنت في (${room}) وقت الجريمة (${tod}) ولم أقترب من (${loc.room}).`
+        };
+      });
+
+      const innocents = suspects.filter(s => !s.isKiller);
+      const w1 = innocents[0], w2 = innocents[1] || innocents[0];
+
+      const hotspots = [
+        { id: 'n_hs_visual', num: 1, x: 64, y: 60, title: scenario.sceneTitle, desc: scenario.sceneDesc, isKey: true, isSignature: false },
+        { id: 'n_hs_note', num: 2, x: 46, y: 55, title: 'ملاحظة ممزقة', desc: `بخط الضحية: "سأواجه (${killer.name.split(' ')[0]}) الساعة ${tod} ولن أسكت!"`, isKey: true, isSignature: false },
+        { id: 'n_hs_weapon', num: 3, x: 75, y: 80, title: 'سلاح الجريمة', desc: 'تمثال برونزي ثقيل عليه آثار عراك واضح.', isKey: false, isSignature: false },
+        { id: 'n_hs_phone', num: 4, x: 30, y: 82, title: 'هاتف الضحية المحطم', desc: `تهشمت شاشته وتوقف تماماً الساعة ${tod}.`, isKey: false, isSignature: false },
+        { id: 'n_hs_door', num: 5, x: 87, y: 38, title: 'الممر الجانبي (النقطة العمياء)', desc: `يربط (${killerFakeRoom}) بـ(${loc.room}) بعيداً عن الكاميرا الرئيسية.`, isKey: true, isSignature: false }
+      ];
+
+      const chats = [
+        {
+          id: 'n_ch_motive', name: 'المستشار القانوني', sub: 'من هاتف الضحية', time: beforeTod,
+          clueTitle: `رسالة الضحية حول ${killer.name}`, clueDesc: `أكد الضحية أنه سيفضح (${killer.name}) الساعة ${tod} بسبب خيانته.`, isKey: true,
+          messages: [
+            { from: 'me', sender: victim, text: `كشفت تورط (${killer.name})! سأواجهه في (${loc.room}) الساعة ${tod}.`, time: beforeTod },
+            { from: 'other', sender: 'المستشار القانوني', text: 'احذر يا سيدي ولا تبقَ معه وحدك!', time: beforeTod }
+          ]
+        },
+        {
+          id: 'n_ch_wit', name: w1.name, sub: 'محادثة وقت الجريمة', time: tod,
+          clueTitle: `غياب ${killer.name} عن ${killerFakeRoom}`, clueDesc: `أكد ${w1.name} أن (${killerFakeRoom}) كانت فارغة وقت الجريمة.`, isKey: true,
+          messages: [
+            { from: 'other', sender: w1.name, text: `أين (${killer.name})؟ بحثت عنه في (${killerFakeRoom}) ولم أجده!`, time: tod },
+            { from: 'me', sender: w2.name, text: `أنا في (${w2.claimedRoom}) ولم يمر من هنا.`, time: tod }
+          ]
+        }
+      ];
+
+      const calls = [
+        { name: w1.name, type: 'مكالمة صادرة (6 د)', time: tod, note: `تثبت وجوده في (${w1.claimedRoom}).` },
+        { name: killer.name, type: 'مكالمة فائتة', time: beforeTod, note: 'لم يرد على اتصال الضحية.' }
+      ];
+
+      const accessLogs = [
+        { id: 'n_acc_killer', time: tod, status: 'تطابق حاسم!', isKey: true, clueTitle: `سجل الدخول يفضح ${killer.name}`, clueDesc: `سجل (${loc.access}) فتح باب (${loc.room}) ببطاقة (${killer.name}) الساعة ${tod}!`, text: `فتح باب <strong>${loc.room}</strong> ببطاقة <strong>${killer.name}</strong> الساعة <strong>${tod}</strong>.` },
+        { id: 'n_acc_w1', time: beforeTod, status: 'حجة غياب مؤكدة', isKey: false, text: `دخول <strong>${w1.name}</strong> إلى (${w1.claimedRoom}) وبقاؤه فيها.` }
+      ];
+
+      const proofs = shuffle([
+        { id: 'pr_v', correct: true, text: scenario.proofText },
+        { id: 'pr_d', correct: true, text: `الدليل الرقمي: سجل (${loc.access}) يثبت دخول (${killer.name}) الساعة ${tod} ويكذّب حجة غيابه.` },
+        { id: 'pr_f', correct: true, text: `الدليل الجنائي والمخطط: استغلال النقطة العمياء ودافع (${killer.name}) برسالة المحامي.` },
+        { id: 'pr_x1', correct: false, text: `مكالمة (${w1.name}) الهاتفية من (${w1.claimedRoom}).` },
+        { id: 'pr_x2', correct: false, text: `السر الشخصي الخاص بـ(${w2.name}) رغم براءته.` },
+        { id: 'pr_x3', correct: false, text: `مجرد وجود الضحية في (${loc.name}) تلك الليلة.` }
+      ]);
+
+      persistAll();
+      return {
+        mode: 'normal', caseNum: saveData.normalCaseCounter, loc, victim, tod,
+        killerId: killer.id, killerName: killer.name, killerFakeRoom, scenario,
+        suspects, hotspots, chats, calls, accessLogs, proofs,
+        forensic: {
+          tod, cause: 'ضربة قاتلة على الرأس بتمثال برونزي ثقيل.',
+          detail: `تطابق الدليل البصري (${scenario.sceneTitle}) يحدد القاتل بدقة.`,
+          mapHint: `الممر الجانبي يربط (${killerFakeRoom}) بـ(${loc.room}) عبر نقطة عمياء.`
+        }
+      };
+    }
+
+    function generateSerialKillerArc(level) {
+      const tier = getTierConfig(level);
+      const totalCases = randInt(tier.casesRange[0], tier.casesRange[1]);
+      const codename = SK_CODENAMES[(level - 1) % SK_CODENAMES.length] + (level > SK_CODENAMES.length ? ` #${level}` : '');
+
+      const chosenAxes = shuffle(SK_TRAIT_AXES).slice(0, Math.min(totalCases, SK_TRAIT_AXES.length));
+      const mastermindTraits = {};
+      chosenAxes.forEach(ax => {
+        mastermindTraits[ax.key] = pick(ax.values);
+      });
+
+      const lineupPersonas = shuffle(PERSONAS).slice(0, tier.lineup);
+      const trueMastermindPersona = lineupPersonas[0];
+
+      const mastermindLineup = shuffle(lineupPersonas.map((p) => {
+        const isTrue = p.id === trueMastermindPersona.id;
+        const traits = {};
+        if (isTrue) {
+          chosenAxes.forEach(ax => { traits[ax.key] = mastermindTraits[ax.key].val; });
+        } else {
+          const mismatchCount = level === 1 ? Math.min(2, chosenAxes.length) : 1;
+          const mismatchKeys = shuffle(chosenAxes.map(a => a.key)).slice(0, mismatchCount);
+          chosenAxes.forEach(ax => {
+            if (mismatchKeys.includes(ax.key)) {
+              const others = ax.values.filter(v => v.val !== mastermindTraits[ax.key].val);
+              traits[ax.key] = pick(others).val;
+            } else {
+              traits[ax.key] = mastermindTraits[ax.key].val;
+            }
+          });
+        }
+        return {
+          ...p,
+          isKiller: isTrue,
+          traits,
+          visualTrait: traits.accessory === 'وشاح قرمزي مميز' ? 'tornScarf' : (traits.trace === 'حبر أخضر زمردي' ? 'stain' : 'clean'),
+          hasGlasses: traits.accessory === 'نظارات طبية بإطار فضي',
+          hasScar: traits.accessory === 'ندبة قديمة أسفل العين',
+          alibi: `لديّ جدول أعمال مزدحم، ولا علاقة لي بسلسلة جرائم (${codename})!`
+        };
+      }));
+
+      const chosenLocs = shuffle(LOCATIONS).slice(0, totalCases);
+      const linkedCases = chosenAxes.map((ax, i) => {
+        const loc = chosenLocs[i % chosenLocs.length];
+        const victim = pick(VICTIMS);
+        const tod = `${pick([9, 10, 11])}:${pick([12, 19, 27, 35])} مساءً`;
+        const localSuspects = shuffle(PERSONAS.filter(p => p.id !== trueMastermindPersona.id)).slice(0, 4).map((p, sIdx) => ({
+          ...p, isKiller: false, isWitness: sIdx === 0, visualTrait: 'clean',
+          claimedRoom: loc.rooms[1 + (sIdx % 3)],
+          alibi: sIdx === 0
+            ? `كنت قريباً من (${loc.room}) ورأيت ظلاً غامضاً يهرب بعد الجريمة!`
+            : `كنت في (${loc.rooms[1 + (sIdx % 3)]}) ولم أرَ القاتل المتسلسل.`
+        }));
+
+        const sigObj = mastermindTraits[ax.key];
+        const sigId = `sk_sig_L${level}_C${i + 1}`;
+
+        const hotspots = [
+          {
+            id: sigId, num: 1, x: randInt(56, 70), y: randInt(52, 66),
+            title: `🩸 توقيع القاتل: ${sigObj.clueTitle}`,
+            desc: sigObj.clueDesc,
+            isKey: true, isSignature: true, traitKey: ax.key, traitVal: sigObj.val
+          },
+          { id: `sk_h2_${i}`, num: 2, x: 30, y: 80, title: 'هاتف الضحية', desc: `توقف عند الساعة ${tod} لحظة الهجوم.`, isKey: false, isSignature: false },
+          { id: `sk_h3_${i}`, num: 3, x: 75, y: 80, title: 'أثر التسلل', desc: `القاتل (${codename}) نفّذ الجريمة باحترافية عالية واختفى عبر الممر الجانبي.`, isKey: false, isSignature: false }
+        ];
+
+        if (tier.redHerrings) {
+          hotspots.push({
+            id: `sk_rh_${i}`, num: 4, x: 44, y: 56,
+            title: 'دليل مضلل (بطاقة مموهة)',
+            desc: 'بطاقة مشبوهة زرعها القاتل لتشتيت المحقق — تأكد من مطابقتها بالتقرير الجنائي قبل الاعتماد عليها!',
+            isKey: false, isSignature: false, isRedHerring: true
+          });
+        }
+
+        const chats = [
+          {
+            id: `sk_ch_${i}`, name: 'رسالة مجهولة (القاتل)', sub: 'تهديد قبل الجريمة', time: tod,
+            clueTitle: `رسالة من (${codename})`, clueDesc: `القاتل أرسل تهديداً قبل الجريمة يلمّح فيه إلى (${sigObj.clueTitle}).`, isKey: true,
+            messages: [
+              { from: 'other', sender: codename, text: `العد التنازلي انتهى في (${loc.name})... سأترك لك توقيعي (${sigObj.clueTitle}) لتتذكرني!`, time: tod }
+            ]
+          }
+        ];
+
+        return {
+          index: i, totalCases, loc, victim, tod,
+          signatureClue: { id: sigId, title: sigObj.clueTitle, desc: sigObj.clueDesc, traitKey: ax.key, traitLabel: ax.label, traitVal: sigObj.val, caseIndex: i + 1, locName: loc.name },
+          suspects: localSuspects, hotspots, chats,
+          calls: [{ name: 'رقم مجهول', type: 'مكالمة صامتة (12 ثانية)', time: tod, note: 'يُرجح أنها من القاتل المتسلسل للتأكد من وجود الضحية.' }],
+          accessLogs: [{ id: `sk_acc_${i}`, time: tod, status: 'اختراق أمني!', isKey: true, clueTitle: 'اختراق نظام الدخول', clueDesc: `تم تعطيل (${loc.access}) باحترافية الساعة ${tod}.`, text: `تعطيل مؤقت في <strong>${loc.access}</strong> الساعة <strong>${tod}</strong>.` }],
+          forensic: {
+            tod, cause: `أسلوب القاتل المتسلسل (${codename}) المطابق للجرائم المرتبطة.`,
+            detail: sigObj.clueDesc,
+            mapHint: `تسلل القاتل إلى (${loc.room}) عبر النقطة العمياء وترك توقيعه السري.`
+          }
+        };
+      });
+
+      return {
+        level, tierName: tier.name, codename, totalCases,
+        currentCaseIndex: 0,
+        inShowdown: false,
+        collectedSignatures: [],
+        discoveredPerCase: {},
+        interroState: {},
+        boardState: { cards: {}, strings: [], notes: [] },
+        mastermindLineup,
+        trueMastermindId: trueMastermindPersona.id,
+        trueMastermindName: trueMastermindPersona.name,
+        linkedCases,
+        patienceBase: tier.patience,
+        subtleHotspots: tier.subtleHotspots
+      };
+    }
+
+    // =========================================================================
+    // 5. ACTIVE RUNTIME STATE & MODE CONTROLLER
+    // =========================================================================
+    let appMode = 'normal';
+    let activeTab = 'scene';
+    let normalCase = null;
+    let normalState = {
+      discovered: {},
+      interro: {},
+      board: { cards: {}, strings: [], notes: [] },
+      activeSuspectId: null,
+      phoneSub: 'chats',
+      accuseSuspectId: null,
+      accuseProofIds: [],
+      solved: false
+    };
+
+    let serialUI = {
+      activeSuspectId: null,
+      phoneSub: 'chats',
+      accuseMastermindId: null,
+      accuseSigIds: []
+    };
+
+    let stringMode = false;
+    let stringFromCardId = null;
+    const BOARD_W = 1800;
+    const BOARD_H = 1200;
+    const boardView = { scale: 1, panX: 0, panY: 0, isFullscreen: false, initialized: false };
+    let panState = null;
+    let pinchState = null;
+    let boardViewportBound = false;
+
+    function getActiveContext() {
+      if (appMode === 'normal') {
+        return {
+          mode: 'normal',
+          arc: null,
+          c: normalCase,
+          suspects: normalCase.suspects,
+          discovered: normalState.discovered,
+          interro: normalState.interro,
+          board: normalState.board,
+          activeSuspectId: normalState.activeSuspectId,
+          phoneSub: normalState.phoneSub,
+          patienceBase: 100,
+          subtleHotspots: false
+        };
+      } else {
+        const arc = saveData.serialCampaign.activeKiller;
+        const lCase = arc.linkedCases[Math.min(arc.currentCaseIndex, arc.linkedCases.length - 1)];
+        const cKey = arc.inShowdown ? 'showdown' : `case_${arc.currentCaseIndex}`;
+        if (!arc.discoveredPerCase[cKey]) arc.discoveredPerCase[cKey] = {};
+        return {
+          mode: 'serial',
+          arc,
+          c: lCase,
+          suspects: arc.inShowdown ? arc.mastermindLineup : lCase.suspects,
+          discovered: arc.discoveredPerCase[cKey],
+          interro: arc.interroState,
+          board: arc.boardState,
+          activeSuspectId: serialUI.activeSuspectId,
+          phoneSub: serialUI.phoneSub,
+          patienceBase: arc.patienceBase,
+          subtleHotspots: arc.subtleHotspots
+        };
+      }
+    }
+
+    function ensureInterroInit(ctx) {
+      ctx.suspects.forEach(s => {
+        if (!ctx.interro[s.id]) {
+          ctx.interro[s.id] = {
+            stress: 15,
+            patience: ctx.patienceBase || 100,
+            emotion: 'calm',
+            messages: [{ role: 'suspect', text: `أهلاً أيها المحقق. أنا ${s.name} (${s.role}). اسألني ما تريد.` }]
+          };
+        }
+      });
+      if (!ctx.activeSuspectId || !ctx.suspects.some(s => s.id === ctx.activeSuspectId)) {
+        if (appMode === 'normal') normalState.activeSuspectId = ctx.suspects[0].id;
+        else serialUI.activeSuspectId = ctx.suspects[0].id;
+      }
+    }
+
+    function switchMode(mode) {
+      SoundFX.paperRustle();
+      appMode = mode;
+      if (mode === 'serial' && !saveData.serialCampaign.activeKiller) {
+        saveData.serialCampaign.activeKiller = generateSerialKillerArc(saveData.serialCampaign.level);
+        persistAll();
+      }
+      if (mode === 'normal' && !normalCase) {
+        startFreshNormalCase(false);
+        return;
+      }
+      const ctx = getActiveContext();
+      ensureInterroInit(ctx);
+      syncBoardCards();
+      renderAll();
+      if (mode === 'serial' && ctx.arc.inShowdown) {
+        switchTab('accuse');
+      } else {
+        switchTab('scene');
+      }
+    }
+
+    function startFreshNormalCase(showMsg) {
+      SoundFX.paperRustle();
+      appMode = 'normal';
+      normalCase = generateNormalCase();
+      normalState = {
+        discovered: {},
+        interro: {},
+        board: { cards: {}, strings: [], notes: [] },
+        activeSuspectId: normalCase.suspects[0].id,
+        phoneSub: 'chats',
+        accuseSuspectId: null,
+        accuseProofIds: [],
+        solved: false
+      };
+      ensureInterroInit(getActiveContext());
+      syncBoardCards();
+      renderAll();
+      switchTab('scene');
+      if (showMsg) showToast(`تم فتح قضية عادية جديدة #${normalCase.caseNum} — ${normalCase.loc.name}`);
+    }
+
+    // =========================================================================
+    // 6. SVG RENDERERS (MUTED SEPIA / CHARCOAL / ANALOG PALETTE)
+    // =========================================================================
+    // ---- Location-specific crime scene backdrops ----
+    const SCENES = (() => {
+      const r = (x,y,w,h,f,s,sw) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"${s ? ` stroke="${s}" stroke-width="${sw||1}"` : ''}/>`;
+      const l = (x1,y1,x2,y2,s,w) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${s}" stroke-width="${w||1}"/>`;
+      const c = (cx,cy,rr,f,s,sw) => `<circle cx="${cx}" cy="${cy}" r="${rr}" fill="${f}"${s ? ` stroke="${s}" stroke-width="${sw||1}"` : ''}/>`;
+      const p = (pts,f,s,sw) => `<polygon points="${pts}" fill="${f}"${s ? ` stroke="${s}" stroke-width="${sw||1}"` : ''}/>`;
+      const mix = (h,tg,a) => { const n = parseInt(h.slice(1),16); const ch = sh => Math.round(((n>>sh)&255) + (tg - ((n>>sh)&255))*a); return `rgb(${ch(16)},${ch(8)},${ch(0)})`; };
+      const books = (x,y,w,h,pal) => { let o='', cx=x, i=0; while (cx < x+w-6) { const bw = 6+(i*5)%6, bh = h-((i*7)%11); o += r(cx,y+h-bh,bw,bh,pal[i%pal.length]); cx += bw+1; i++; } return o; };
+      const door = (leaf,detail) => r(645,70,100,240,'#161412','#474139',4) + p('695,72 742,82 742,300 695,308',leaf,'#595348',1) + (detail||'');
+      const base = t => r(0,0,800,310,mix(t.wall,255,.1)) + r(0,310,800,190,mix(t.floor,255,.06)) + l(0,310,800,310,'#595348',2);
+      const plank = col => [350,395,445].map(y => l(0,y,800,y,col,1)).join('');
+      const tiles = a => { let o=''; for (let i=0;i<16;i++) for (let j=0;j<3;j++) if ((i+j)%2) o += r(i*50,310+j*64,50,64,a); return o; };
+      const skyline = (x,y,w,h,col) => { let o='', i=0; for (let bx=x; bx<x+w-14; bx+=22, i++) { const bh = 30+((i*37)%(h-40)); o += r(bx,y+h-bh,20,bh,col); for (let k=0;k<bh-10;k+=12) if ((i+k)%3) o += r(bx+4,y+h-bh+6+k,3,4,'#f5d98a'); } return o; };
+      const grid = (x,y,w,h,step,col) => { let o=''; for (let gx=x; gx<=x+w; gx+=step) o += l(gx,y,gx,y+h,col); for (let gy=y; gy<=y+h; gy+=step) o += l(x,gy,x+w,gy,col); return o; };
+
+      return {
+        mansion: {
+          back: t => base(t) + [80,160,240,320,400,480,560,640,720].map(x => l(x,0,x,215,'rgba(0,0,0,.25)',1)).join('') + l(0,215,800,215,'#6b5232',3) + plank('rgba(0,0,0,.3)')
+            + `<path d="M56,236 V110 Q56,56 121,56 Q186,56 186,110 V236 Z" fill="#141c2a" stroke="#6b5232" stroke-width="6"/>` + c(150,100,12,'#d9cfb8') + l(121,56,121,236,'#6b5232',4)
+            + p('40,40 74,40 90,240 40,240','#4a1c24') + p('202,40 170,40 156,240 202,240','#4a1c24')
+            + r(265,96,350,150,'#2b1d14','#4a3422',3) + l(265,146,615,146,'#4a3422',3) + l(265,196,615,196,'#4a3422',3)
+            + books(270,106,340,38,['#7a2a2a','#2f523a','#2c4a63','#8f6e32','#4a3422']) + books(270,156,340,38,['#2c4a63','#7a2a2a','#8f6e32','#2f523a']) + books(270,206,340,38,['#8f6e32','#4a3422','#7a2a2a','#2c4a63'])
+            + door('#3a2a1c', c(722,190,4,'#d8be8f')),
+          table: ['#5a3f28','#3a2819','#211811'],
+          extra: l(262,262,262,232,'#8f6e32',3) + p('248,236 276,236 270,222 254,222','#2f6b4a','#1b3a2a')
+        },
+        hotel: {
+          back: t => base(t) + r(40,40,170,205,'#0b1526','#474139',5) + skyline(46,100,158,140,'#16233a') + c(170,70,10,'#d9cfb8') + l(125,40,125,245,'#474139',3)
+            + r(275,140,330,35,'#4a3b49','#241b23',2) + r(275,170,330,72,'#3b2f3a','#241b23',2) + l(385,172,385,240,'#241b23',2) + l(495,172,495,240,'#241b23',2)
+            + r(120,322,560,160,'#2d1a24','#4a2a38',2) + r(136,334,528,136,'none','#6b4a38',1)
+            + door('#8a8f94', r(624,150,12,34,'#1b1d20','#d8be8f',1) + c(630,162,3,'#f5b942')),
+          table: ['#8a8478','#4a4640','#2b2926'],
+          extra: r(257,230,9,26,'#1f3a2a','#0e1d15') + r(259,224,5,8,'#d8be8f')
+        },
+        train: {
+          back: t => base(t) + [60,150,240,330,420,510,600,690].map(x => l(x,0,x,310,'rgba(0,0,0,.25)',1)).join('')
+            + r(40,50,200,150,'#0c1420','#6b5232',6) + p('40,170 100,130 150,160 200,120 240,165 240,200 40,200','#16222c') + [70,110,150,190].map(y => l(46,y,234,y,'#2a3b4a',1)).join('') + c(80,80,2,'#d9cfb8') + c(190,95,2,'#d9cfb8')
+            + r(270,108,340,8,'#8f6e32') + r(290,82,60,26,'#5a3a22','#2b1d12',2) + r(365,90,50,18,'#3a4a3a','#1d261d',2) + r(440,84,70,24,'#4a3220','#2b1d12',2)
+            + r(270,150,340,105,'#5a2a2a','#3a1a1a',2) + [300,360,420,480,540,590].map(x => c(x,185,3,'#8f6e32') + c(x,225,3,'#8f6e32')).join('')
+            + r(0,330,800,40,'#2a1f1a') + plank('rgba(0,0,0,.35)')
+            + door('#4a3220', r(666,120,6,60,'#8f6e32') + l(740,90,740,290,'#2b1d12',3)),
+          table: ['#6b4a2e','#3a2819','#211811'],
+          extra: ''
+        },
+        museum: {
+          back: t => base(t) + tiles('rgba(255,255,255,.06)') + r(240,0,18,310,'#3a4046') + r(622,0,18,310,'#3a4046')
+            + r(285,100,75,100,'#6b5232','#2b2017',3) + r(293,108,59,84,'#2a3a4a') + c(322,140,14,'#8f6e32') + p('293,192 322,150 352,192','#1d2a36')
+            + r(398,110,110,80,'#6b5232','#2b2017',3) + r(406,118,94,64,'#2f4a3a') + p('406,182 440,140 470,170 500,182','#1d3025')
+            + r(535,100,70,100,'#6b5232','#2b2017',3) + r(543,108,54,84,'#4a2a2a') + c(570,140,16,'#d8be8f')
+            + r(60,150,120,100,'#1b2a30','#7a8a90',3) + `<path d="M105,235 C95,205 100,185 112,172 L128,172 C140,185 145,205 135,235 Z" fill="#8f6e32" stroke="#4a3422"/>` + r(70,250,100,40,'#3a4046','#22262a',2)
+            + door('#2a3138', c(632,92,5,'#942929') + l(632,97,700,170,'rgba(148,41,41,.45)',1)),
+          table: ['#7a7468','#4a4640','#2b2926'],
+          extra: ''
+        },
+        yacht: {
+          back: t => base(t) + [350,385,420,455].map(y => l(0,y,800,y,'rgba(0,0,0,.35)',2)).join('')
+            + c(90,125,42,'#0a1a2c','#8f6e32',8) + `<path d="M50,135 Q70,120 90,135 T130,135" fill="none" stroke="#38bdf8" stroke-width="2"/>` + c(205,125,42,'#0a1a2c','#8f6e32',8) + `<path d="M165,135 Q185,120 205,135 T245,135" fill="none" stroke="#38bdf8" stroke-width="2"/>`
+            + r(300,100,150,100,'#d9cfb8','#6b5232',3) + `<polyline points="315,180 345,150 380,165 420,120" fill="none" stroke="#942929" stroke-width="2" stroke-dasharray="5 4"/>` + c(425,118,6,'none','#2c4a63',2)
+            + c(545,150,32,'#c24a3a','#ebe4d5',8) + c(545,150,14,mix(t.wall,255,.1))
+            + door('#2a4a5a', c(695,190,16,'none','#d8be8f',4) + l(679,190,711,190,'#d8be8f',3) + l(695,174,695,206,'#d8be8f',3)),
+          table: ['#7a5a38','#4a3622','#2b2017'],
+          extra: ''
+        },
+        lab: {
+          back: t => base(t) + grid(0,0,800,310,50,'rgba(255,255,255,.06)') + grid(0,310,800,190,63,'rgba(255,255,255,.05)')
+            + r(290,95,300,120,'#06130f','#3a5a50',4) + `<polyline points="305,190 350,150 395,170 440,125 490,160 540,115 575,140" fill="none" stroke="#10b981" stroke-width="2.5"/>` + grid(305,110,270,90,30,'rgba(16,185,129,.15)')
+            + r(50,130,150,8,'#6b7a80') + p('70,130 90,130 80,100','#10b981','#0a3a2a') + p('110,130 135,130 122,92','#38bdf8','#0a2a3a') + p('150,130 175,130 162,104','#f59e0b','#3a2a0a')
+            + r(50,210,150,8,'#6b7a80') + r(70,180,18,30,'#38bdf8','#0a2a3a') + r(110,176,18,34,'#10b981','#0a3a2a') + r(150,184,18,26,'#f43f5e','#3a0a14')
+            + door('#2a3a42', r(626,150,12,30,'#0a2a1a','#10b981',1)),
+          table: ['#9aa5a8','#4a5558','#2b3234'],
+          extra: r(252,244,24,12,'#1d2326','#6b7a80') + r(260,226,8,18,'#cfd8dc','#6b7a80') + c(264,224,5,'#6b7a80')
+        },
+        opera: {
+          back: t => base(t) + r(0,0,60,310,'#5a1a28') + [12,24,36,48].map(x => l(x,0,x,310,'rgba(0,0,0,.35)',2)).join('') + plank('rgba(0,0,0,.35)')
+            + r(300,100,260,130,'#2a2a34','#8f6e32',5) + p('310,225 400,110 440,110 350,225','rgba(255,255,255,.07)') + [0,1,2,3,4,5,6,7,8].map(i => c(312+i*29,92,5,'#f5d98a') + c(312+i*29,238,5,'#f5d98a')).join('')
+            + l(70,125,215,125,'#8f6e32',4) + p('85,127 125,127 135,225 75,225','#7a1f2e','#4a1220') + p('135,127 170,127 180,215 130,215','#2c4a63','#1b2c3c') + p('180,127 210,127 215,200 175,200','#d8be8f','#8f6e32')
+            + door('#3a1a22', `<text x="695" y="205" text-anchor="middle" fill="#f5d98a" font-size="34">★</text>`),
+          table: ['#4a3022','#2e1c14','#1a100b'],
+          extra: c(263,246,8,'#d8be8f','#8f6e32') + r(255,238,16,5,'#8f6e32')
+        },
+        tech: {
+          back: t => base(t) + grid(0,320,800,180,50,'rgba(96,165,250,.06)')
+            + r(40,50,170,190,'#0b1830','#3a4a5e',4) + skyline(46,110,158,126,'#14233d') + l(125,50,125,240,'#3a4a5e',3)
+            + r(270,95,330,120,'#0a1020','#2c3a52',3) + l(380,95,380,215,'#2c3a52',2) + l(490,95,490,215,'#2c3a52',2)
+            + `<polyline points="280,190 310,150 340,170 370,120" fill="none" stroke="#60a5fa" stroke-width="2"/>` + [0,1,2,3].map(i => r(395+i*20,200-(20+i*18),12,20+i*18,'#60a5fa')).join('') + c(545,155,30,'none','#10b981',5)
+            + door('rgba(96,165,250,.18)', r(626,150,12,24,'#0a1a2e','#60a5fa',1)),
+          table: ['#2a3446','#161c2a','#0c1018'],
+          extra: r(250,238,34,18,'#0a0e18','#60a5fa',1) + p('246,256 288,256 284,260 250,260','#2c3a52')
+        },
+        restaurant: {
+          back: t => base(t) + tiles('rgba(255,255,255,.05)')
+            + r(40,60,170,170,'#10141f','#6b5232',5) + [0,1,2,3,4,5].map(i => c(60+i*26,90+(i%2)*8,5,'#f5b942')).join('') + c(120,170,30,'rgba(245,185,66,.12)') + l(125,60,125,230,'#6b5232',3)
+            + r(265,96,350,150,'#2a1c14','#4a3422',3) + [0,1,2].map(row => [0,1,2,3,4,5,6,7,8,9,10,11].map(col => c(283+col*28,118+row*46,9,['#4a1c2a','#1f3a2a','#5a3a1c'][(row+col)%3],'#1d1b18')).join('')).join('')
+            + door('rgba(140,180,200,.14)', l(695,72,695,305,'#474139',3)),
+          table: ['#d8d0bf','#bdb4a0','#8c8470'],
+          extra: r(258,236,6,22,'#e8dfc6') + c(261,231,3,'#f5b942') + `<path d="M290,258 L290,246 M284,246 L296,246 L294,236 L286,236 Z" fill="none" stroke="#6b7a80" stroke-width="1.5"/>`
+        },
+        hospital: {
+          back: t => base(t) + grid(0,310,800,190,63,'rgba(255,255,255,.05)')
+            + r(40,50,170,170,'#2a3b46','#5a6a72',4) + [0,1,2,3,4,5,6,7,8,9,10].map(i => l(40,60+i*15,210,60+i*15,'#1a2830',3)).join('')
+            + r(270,100,160,140,'#6b7a80','#3a464b',3) + l(350,100,350,240,'#3a464b',2) + r(335,118,30,10,'#942929') + r(345,108,10,30,'#942929')
+            + r(460,100,130,100,'#d9cfb8','#6b5232',3) + `<polyline points="470,160 500,160 512,135 528,185 542,150 580,150" fill="none" stroke="#942929" stroke-width="2"/>`
+            + l(238,110,238,250,'#cfd8dc',3) + r(230,110,16,22,'#38bdf8','#1b4a5c',1)
+            + door('#3a4a52', r(676,100,38,40,'#9ac0cc','#1b2830',2)),
+          table: ['#8a9498','#4a5558','#2b3234'],
+          extra: r(252,240,26,16,'#d9cfb8','#6b5232',1) + l(256,246,274,246,'#595248',1) + l(256,250,270,250,'#595248',1)
+        },
+        library: {
+          back: t => base(t) + plank('rgba(0,0,0,.3)')
+            + r(260,86,360,166,'#2b1d12','#4a3422',3) + [126,166,206].map(y => l(260,y,620,y,'#4a3422',3)).join('')
+            + books(266,92,348,32,['#7a2a2a','#2f523a','#2c4a63','#8f6e32']) + books(266,132,348,32,['#2c4a63','#8f6e32','#7a2a2a','#4a3422']) + books(266,172,348,32,['#8f6e32','#2f523a','#4a3422','#7a2a2a']) + books(266,212,348,34,['#4a3422','#2c4a63','#7a2a2a','#2f523a'])
+            + `<path d="M56,236 V110 Q56,56 121,56 Q186,56 186,110 V236 Z" fill="#1a2230" stroke="#6b5232" stroke-width="6"/>` + c(121,110,18,'#d9cfb8') + l(121,56,121,236,'#6b5232',4)
+            + l(232,70,246,252,'#8f6e32',4) + l(250,70,264,252,'#8f6e32',4) + [100,140,180,220].map(y => l(236,y,258,y,'#8f6e32',3)).join('')
+            + door('#3a2a1c', r(662,110,66,22,'#d8be8f','#6b5232',1) + `<text x="695" y="126" text-anchor="middle" fill="#2b1d12" font-size="11">المخطوطات</text>`),
+          table: ['#6b4a2e','#3a2819','#211811'],
+          extra: r(250,244,30,6,'#7a2a2a') + r(252,250,26,6,'#2c4a63')
+        },
+        studio: {
+          back: t => base(t) + `<path d="M0,420 Q200,380 400,430 T800,400" fill="none" stroke="#0e0e12" stroke-width="5"/>`
+            + r(0,8,800,10,'#2a2c34') + [60,140,220,570,640,720].map(x => c(x,30,9,'#f5d98a','#3a3d46',2)).join('')
+            + r(270,95,330,140,'#1d3a2b','#3a3d46',3) + [[310,130],[400,200],[480,130],[550,190]].map(a => l(a[0]-8,a[1]-8,a[0]+8,a[1]+8,'#ebe4d5',2) + l(a[0]-8,a[1]+8,a[0]+8,a[1]-8,'#ebe4d5',2)).join('')
+            + r(60,150,110,80,'#1b1c23','#ebe4d5',2) + p('60,150 170,150 170,132 60,142','#ebe4d5') + [72,98,124,150].map(x => p(`${x},150 ${x+12},150 ${x+22},132 ${x+10},134`,'#1b1c23')).join('')
+            + l(210,160,210,255,'#3a3d46',4) + c(210,148,16,'#f43f5e','#3a3d46',3)
+            + door('#2a2b33', c(695,90,7,'#f43f5e') + r(668,104,54,14,'#1b1c23','#f43f5e',1)),
+          table: ['#3a3d46','#22232a','#14151a'],
+          extra: r(252,240,22,16,'#14151a','#8c8375',1) + c(263,248,5,'#8c8375')
+        }
+      };
+    })();
+
+    // ---- Randomised layout for evidence & body (varies per case) ----
+    function hsRole(h) {
+      const id = h.id || '';
+      if (id === 'n_hs_visual' || h.isSignature) return 'visual';
+      if (id === 'n_hs_note') return 'note';
+      if (id === 'n_hs_weapon') return 'weapon';
+      if (id === 'n_hs_phone' || id.startsWith('sk_h2_')) return 'phone';
+      if (id === 'n_hs_door') return 'door';
+      if (id.startsWith('sk_h3_')) return 'trace';
+      if (id.startsWith('sk_rh_')) return 'herring';
+      return null;
+    }
+
+    function makeSceneLayout() {
+      const kinds = [
+        { x: 50, floor: [[14,80],[22,91],[86,80],[78,91]] },
+        { x: 34, floor: [[86,80],[78,91],[66,90],[88,92]] },
+        { x: 66, floor: [[14,80],[22,91],[34,90],[12,92]] }
+      ];
+      const k = pick(kinds);
+      const floor = shuffle(k.floor.slice());
+      const table = shuffle([[45,56],[56,58],[67,56]]);
+      return {
+        body: { x: k.x, y: 88, rot: randInt(-10, 10) },
+        pos: { visual: table[0], note: table[1], herring: table[2], weapon: floor[0], trace: floor[0], phone: floor[1] }
+      };
+    }
+
+    function ensureSceneLayout(c) {
+      if (c.body) return;
+      const L = makeSceneLayout();
+      c.body = L.body;
+      c.hotspots.forEach(h => {
+        const role = hsRole(h);
+        if (role && L.pos[role]) { h.x = L.pos[role][0]; h.y = L.pos[role][1]; }
+      });
+    }
+
+    function renderVictimSVG(b) {
+      const parts = `
+        <polygon points="25,-12 105,-24 108,-10 28,2"/>
+        <polygon points="25,2 100,12 98,27 25,16"/>
+        <path d="M-70,-18 Q-60,-26 0,-24 L30,-14 L30,16 L0,24 Q-60,26 -70,18 Z"/>
+        <polygon points="-40,-22 -54,-50 -42,-56 -24,-24"/>
+        <polygon points="-22,20 -6,46 8,40 2,18"/>
+        <circle cx="-88" cy="0" r="17"/>`;
+      return `
+        <g transform="translate(${b.x * 8},${b.y * 5}) rotate(${b.rot}) scale(0.9)">
+          <path d="M-100,-4 C-118,-38 -40,-58 10,-44 C64,-38 94,-6 66,26 C34,52 -64,54 -100,-4 Z" fill="#4e0f0f"/>
+          <path d="M-94,0 C-104,-26 -40,-44 6,-34 C50,-28 70,-4 50,18 C24,38 -58,40 -94,0 Z" fill="#6e1414"/>
+          <path d="M-86,-4 C-80,-22 -40,-30 -10,-26" fill="none" stroke="#a02424" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+          <g transform="translate(-10,0) scale(1.1) translate(10,0)" fill="none" stroke="#e8e0cc" stroke-width="1.8" stroke-dasharray="6 4" opacity="0.75">${parts}</g>
+          <polygon points="25,-12 105,-24 108,-10 28,2" fill="#2c2c36" stroke="#14110e"/>
+          <polygon points="25,2 100,12 98,27 25,16" fill="#2c2c36" stroke="#14110e"/>
+          <rect x="104" y="-27" width="14" height="19" rx="3" fill="#14110e" transform="rotate(-6 110 -18)"/>
+          <rect x="96" y="10" width="14" height="19" rx="3" fill="#14110e" transform="rotate(8 102 20)"/>
+          <polygon points="-40,-22 -54,-50 -42,-56 -24,-24" fill="#3a3d4a" stroke="#14110e"/>
+          <polygon points="-22,20 -6,46 8,40 2,18" fill="#3a3d4a" stroke="#14110e"/>
+          <path d="M-70,-18 Q-60,-26 0,-24 L30,-14 L30,16 L0,24 Q-60,26 -70,18 Z" fill="#3a3d4a" stroke="#14110e" stroke-width="1.5"/>
+          <polygon points="-68,-9 -46,0 -68,9" fill="#ebe4d5"/>
+          <line x1="-10" y1="-20" x2="-10" y2="20" stroke="#242632" stroke-width="2"/>
+          <circle cx="-48" cy="-57" r="7" fill="#d4b090" stroke="#14110e"/>
+          <circle cx="8" cy="46" r="7" fill="#d4b090" stroke="#14110e"/>
+          <path d="M-12,-8 C-4,-2 4,4 -2,16 C-6,24 -14,12 -12,-8 Z" fill="#7a1616"/>
+          <circle cx="-88" cy="0" r="17" fill="#d4b090" stroke="#14110e" stroke-width="1.5"/>
+          <path d="M-104,-6 C-102,-22 -78,-24 -72,-8 C-84,-14 -96,-12 -104,-6 Z" fill="#2a1f18"/>
+          <path d="M-96,-3 L-90,-1 M-90,5 L-84,3" stroke="#3a2a20" stroke-width="1.6"/>
+          <path d="M-96,-14 C-90,-18 -84,-14 -86,-6 C-90,-8 -94,-8 -96,-14 Z" fill="#8a1a1a"/>
+          <path d="M-88,16 C-86,26 -92,32 -88,40" fill="none" stroke="#8a1a1a" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="-120" cy="22" r="3" fill="#8a1a1a"/><circle cx="-132" cy="8" r="2" fill="#8a1a1a"/><circle cx="-40" cy="58" r="3" fill="#7a1616"/><circle cx="-14" cy="62" r="2.2" fill="#7a1616"/><circle cx="52" cy="48" r="2.6" fill="#7a1616"/>
+        </g>`;
+    }
+
+    function renderEvidenceObjects(hotspots, visualId) {
+      return hotspots.map(h => {
+        const role = hsRole(h);
+        const t = `translate(${h.x * 8},${h.y * 5})`;
+        if (role === 'visual') {
+          if (visualId === 'stain') return `<g transform="${t}"><ellipse rx="34" ry="13" fill="#355744" opacity="0.92"/><ellipse cx="-30" cy="6" rx="8" ry="4" fill="#264031"/></g>`;
+          if (visualId === 'tornScarf') return `<g transform="${t}"><polygon points="-17,-4 18,-9 13,20 -12,14" fill="#942929" stroke="#d4a5a5" stroke-width="1"/></g>`;
+          if (visualId === 'scratch') return `<g transform="${t}"><circle r="8" fill="#942929"/><circle cx="12" cy="-7" r="4" fill="#7a2020"/><circle cx="-12" cy="6" r="3" fill="#7a2020"/></g>`;
+          if (visualId === 'serial') return `<g transform="${t}"><rect x="-18" y="-13" width="36" height="26" fill="#1d1b18" stroke="#942929" stroke-width="2"/><circle r="6" fill="none" stroke="#8f6e32" stroke-width="1.5"/></g>`;
+          return '';
+        }
+        if (role === 'note') return `<g transform="${t}"><polygon points="-29,-14 26,-16 30,13 -6,17 -32,10" fill="#ebe4d5" stroke="#9e927c"/><line x1="-22" y1="-6" x2="18" y2="-8" stroke="#595248" stroke-width="1.2"/><line x1="-22" y1="1" x2="20" y2="0" stroke="#595248" stroke-width="1.2"/><line x1="-20" y1="8" x2="4" y2="9" stroke="#595248" stroke-width="1.2"/></g>`;
+        if (role === 'weapon') return `<g transform="${t} rotate(24)"><rect x="-10" y="-24" width="20" height="48" fill="#7a5e3b" stroke="#2b2017" stroke-width="1.5"/><circle cx="0" cy="-30" r="9" fill="#8f6e32" stroke="#2b2017"/><circle cx="2" cy="-32" r="4.5" fill="#7a1616"/><rect x="-10" y="-6" width="20" height="10" fill="#7a1616" opacity="0.8"/></g><circle cx="${h.x * 8 + 22}" cy="${h.y * 5 + 18}" r="3" fill="#7a1616"/>`;
+        if (role === 'phone') return `<g transform="${t} rotate(-18)"><rect x="-11" y="-17" width="22" height="34" fill="#2c2925" stroke="#8c8375" stroke-width="1.5"/><polyline points="-8,-12 0,-2 -6,6 4,14" fill="none" stroke="#b3aa9b" stroke-width="1"/><polyline points="0,-2 8,-6" fill="none" stroke="#b3aa9b" stroke-width="1"/></g>`;
+        if (role === 'trace') return `<g transform="${t}" opacity="0.8"><ellipse cx="-10" cy="-8" rx="6" ry="13" transform="rotate(-14 -10 -8)" fill="#3a2e22"/><ellipse cx="12" cy="10" rx="6" ry="13" transform="rotate(-8 12 10)" fill="#3a2e22"/></g>`;
+        if (role === 'herring') return `<g transform="${t} rotate(12)"><rect x="-16" y="-10" width="32" height="20" rx="2" fill="#2c4a63" stroke="#d8be8f"/><rect x="-16" y="-4" width="32" height="5" fill="#14110e"/></g>`;
+        return '';
+      }).join('');
+    }
+
+    function renderCrimeSceneSVG(loc, visualId, c) {
+      ensureSceneLayout(c);
+      const S = SCENES[loc.id] || SCENES.mansion;
+      const t = loc.theme || { wall: '#1a1524', floor: '#221611', accent: '#f59e0b' };
+      const tb = S.table;
+      return `
+        <svg viewBox="0 0 800 500" class="w-full h-full block">
+          ${S.back(t)}
+          <rect x="265" y="22" width="270" height="58" fill="#23211e" stroke="${t.accent}" stroke-width="2"/>
+          <text x="400" y="47" text-anchor="middle" fill="#ebe4d5" font-size="16" font-weight="bold">${loc.name}</text>
+          <text x="400" y="68" text-anchor="middle" fill="#b3aa9b" font-size="12">${loc.room}</text>
+          <polygon points="240,255 560,255 585,320 215,320" fill="${tb[0]}" stroke="${tb[2]}" stroke-width="2"/>
+          <rect x="230" y="320" width="340" height="72" fill="${tb[1]}" stroke="${tb[2]}" stroke-width="2"/>
+          ${S.extra}
+          ${renderVictimSVG(c.body)}
+          ${renderEvidenceObjects(c.hotspots, visualId)}
+        </svg>
+      `;
+    }
+
+    function renderPortraitSVG(s, stress = 15, zoomed = false) {
+      const isF = s.gender === 'f';
+      const vt = s.visualTrait || 'clean';
+      const sweaty = stress >= 65;
+      return `
+        <svg viewBox="0 0 220 220" class="w-full h-full block">
+          <rect width="220" height="220" fill="#d9d0be"/>
+          <line x1="0" y1="45" x2="220" y2="45" stroke="#b8ae99" stroke-width="1"/>
+          <line x1="0" y1="90" x2="220" y2="90" stroke="#b8ae99" stroke-width="1"/>
+          <line x1="0" y1="135" x2="220" y2="135" stroke="#b8ae99" stroke-width="1"/>
+          ${isF ? `<path d="M62,126 C58,42 162,42 158,126 Z" fill="${s.hair}"/>` : ''}
+          <circle cx="110" cy="78" r="34" fill="${s.skin}" stroke="#595348" stroke-width="1"/>
+          ${!isF ? `<path d="M76,70 C78,38 142,38 144,70 C130,52 90,52 76,70 Z" fill="${s.hair}"/>` : ''}
+          <rect x="95" y="108" width="30" height="22" fill="${s.skin}" opacity="0.9"/>
+          <path d="M44,220 L66,128 L154,128 L176,220 Z" fill="${s.outfit}" stroke="#1d1b18" stroke-width="1"/>
+          <polygon points="94,128 110,166 126,128" fill="#ebe4d5"/>
+          <rect x="52" y="166" width="28" height="22" rx="2" fill="#ebe4d5" stroke="#b8ae99"/>
+          <rect x="140" y="166" width="28" height="22" rx="2" fill="#ebe4d5" stroke="#b8ae99"/>
+          <circle cx="98" cy="76" r="2.8" fill="#1d1b18"/><circle cx="122" cy="76" r="2.8" fill="#1d1b18"/>
+          ${s.hasGlasses ? `<rect x="86" y="69" width="22" height="14" rx="2" fill="none" stroke="#474139" stroke-width="2"/><rect x="112" y="69" width="22" height="14" rx="2" fill="none" stroke="#474139" stroke-width="2"/><line x1="108" y1="76" x2="112" y2="76" stroke="#474139" stroke-width="2"/>` : ''}
+          ${s.hasScar ? `<line x1="118" y1="84" x2="128" y2="92" stroke="#942929" stroke-width="2.2" stroke-linecap="round"/>` : ''}
+          ${sweaty ? `<path d="M134,62 Q139,70 134,74 Q129,70 134,62 Z" fill="#2c4a63" opacity="0.85"/>` : ''}
+          <path d="${sweaty ? 'M99,97 Q110,91 121,97' : 'M100,95 Q110,98 120,95'}" stroke="#593c2c" stroke-width="2" fill="none"/>
+          ${vt === 'scratch' ? `<rect x="138" y="164" width="32" height="26" rx="2" fill="#f2ece0" stroke="#8c8375" stroke-width="1.5"/><circle cx="154" cy="177" r="3.5" fill="#942929" opacity="0.85"/>` : ''}
+          ${vt === 'stain' ? `<circle cx="154" cy="178" r="${zoomed ? 8 : 4.5}" fill="#355744"/><circle cx="161" cy="173" r="${zoomed ? 4 : 2}" fill="#264031"/>` : ''}
+          ${vt === 'tornScarf' ? `<path d="M88,125 Q110,145 132,125 L126,162 L114,152 L106,165 L94,148 Z" fill="#942929" stroke="#5c1919" stroke-width="1"/>` : ''}
+        </svg>
+      `;
+    }
+
+    function renderMapSVG(loc, tod) {
+      const r = loc.rooms;
+      return `
+        <svg viewBox="0 0 500 260" class="w-full h-auto block select-none">
+          <rect width="500" height="260" fill="#191816"/>
+          <g onclick="showMapInfo('${r[0]}', 'مسرح الجريمة الرئيسي (${tod}). يتصل بممر جانبي يمثل نقطة عمياء للكاميرات!')" class="cursor-pointer hover:opacity-90">
+            <rect x="18" y="18" width="224" height="108" fill="#361e1e" stroke="#942929" stroke-width="2"/>
+            <text x="130" y="64" text-anchor="middle" fill="#ebe4d5" font-size="13" font-weight="bold">${r[0]}</text>
+            <text x="130" y="88" text-anchor="middle" fill="#d4b679" font-size="11">وقت الجريمة: ${tod}</text>
+          </g>
+          <g onclick="showMapInfo('${r[1]}', 'غرفة قريبة متصلة بمسرح الجريمة عبر الممر الجانبي بدون تغطية كاميرا.')" class="cursor-pointer hover:opacity-90">
+            <rect x="258" y="18" width="224" height="108" fill="#2c2925" stroke="#8f6e32" stroke-width="2"/>
+            <text x="370" y="72" text-anchor="middle" fill="#ebe4d5" font-size="13" font-weight="bold">${r[1]}</text>
+          </g>
+          <g onclick="showMapInfo('${r[2]}', 'منطقة مغطاة بالكاميرات وسجلات الدخول طوال الليل.')" class="cursor-pointer hover:opacity-90">
+            <rect x="18" y="140" width="224" height="102" fill="#202e26" stroke="#355744" stroke-width="2"/>
+            <text x="130" y="194" text-anchor="middle" fill="#ebe4d5" font-size="13" font-weight="bold">${r[2]}</text>
+          </g>
+          <g onclick="showMapInfo('${r[3]}', 'منطقة مراقبة بالكاميرا الرئيسية — حجج الغياب فيها مؤكدة.')" class="cursor-pointer hover:opacity-90">
+            <rect x="258" y="140" width="224" height="102" fill="#1e2a33" stroke="#2c4a63" stroke-width="2"/>
+            <text x="370" y="194" text-anchor="middle" fill="#ebe4d5" font-size="13" font-weight="bold">${r[3]}</text>
+          </g>
+          <path d="M242,72 L258,72" stroke="#8f6e32" stroke-width="4" stroke-dasharray="4 3"/>
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // 7. EVIDENCE COLLECTION & INTERACTIVE EVIDENCE BOARD (DRAG + RED STRINGS)
+    // =========================================================================
+    function collectClue(id, title, desc, isKey = false, isSignature = false) {
+      const ctx = getActiveContext();
+      if (!ctx.discovered[id]) {
+        ctx.discovered[id] = { id, title, desc, isKey, isSignature };
+
+        if (appMode === 'serial' && isSignature) {
+          SoundEngine.playSerialAlert();
+          const arc = ctx.arc;
+          const sigObj = ctx.c.signatureClue;
+          if (!arc.collectedSignatures.some(s => s.id === sigObj.id)) {
+            arc.collectedSignatures.push(sigObj);
+          }
+          showToast(`🩸 تم توثيق توقيع القاتل المتسلسل: ${sigObj.title}!`);
+        } else {
+          SoundEngine.playClueFound();
+          showToast(`تم توثيق دليل جديد: ${title}`);
+        }
+
+        syncBoardCards();
+        persistAll();
+        renderAll();
+      }
+    }
+
+    function syncBoardCards() {
+      const ctx = getActiveContext();
+      const cards = ctx.board.cards;
+      let col = 0, row = 0;
+
+      const ensureCard = (id, type, title, sub, isSignature = false) => {
+        if (!cards[id]) {
+          cards[id] = {
+            id, type, title, sub, isSignature,
+            x: 24 + (col * 195) % 740,
+            y: 24 + Math.floor((col * 195) / 740) * 145 + (row * 10)
+          };
+          col++;
+        } else {
+          cards[id].title = title;
+          cards[id].sub = sub;
+          cards[id].isSignature = isSignature;
+        }
+      };
+
+      ctx.suspects.forEach(s => ensureCard(`sus_${s.id}`, 'suspect', s.name, s.role, false));
+
+      if (appMode === 'serial' && ctx.arc) {
+        ctx.arc.collectedSignatures.forEach(sig => {
+          ensureCard(`sig_${sig.id}`, 'signature', `🩸 ${sig.title}`, `الجريمة #${sig.caseIndex} (${sig.locName})`, true);
+        });
+      }
+
+      Object.values(ctx.discovered).forEach(ev => {
+        if (!ev.isSignature) {
+          ensureCard(`ev_${ev.id}`, 'evidence', ev.title, ev.desc.slice(0, 68) + '...', false);
+        }
+      });
+    }
+
+    function renderEvidenceBoard() {
+      const ctx = getActiveContext();
+      const layer = document.getElementById('boardCardsLayer');
+      const cards = Object.values(ctx.board.cards);
+      const notes = ctx.board.notes || [];
+
+      let html = cards.map(c => {
+        const isSig = c.isSignature;
+        const isSus = c.type === 'suspect';
+        const isSelected = stringFromCardId === c.id;
+        return `
+          <div id="bcard-${c.id}" data-cid="${c.id}"
+            style="left:${c.x}px; top:${c.y}px; width:182px;"
+            class="board-card p-2.5 border ${isSig ? 'bg-[#f5e6e6] border-stampRed text-ink' : 'bg-paperCard border-[#b8ac95] text-ink'} ${isSelected ? 'ring-2 ring-stampRed' : ''}">
+            <div class="flex items-center justify-between gap-1 mb-1">
+              <button onclick="handlePinClick(event, '${c.id}')" title="ربط بخيط أحمر" class="w-6 h-6 rounded-full bg-stampRed hover:bg-[#a83232] text-paper text-[11px] flex items-center justify-center border border-[#5c1919] cursor-pointer">📌</button>
+              <span class="text-[9px] font-bold px-1.5 py-0.5 rounded-[2px] ${isSig ? 'bg-stampRed text-paper' : isSus ? 'bg-penBlue text-paper' : 'bg-paperAged text-ink border border-[#b8ac95]'}">
+                ${isSig ? 'توقيع قاتل متسلسل' : isSus ? 'ملف مشتبه به' : 'دليل مادي'}
+              </span>
+            </div>
+            <div class="font-bold text-xs leading-snug text-ink">${c.title}</div>
+            <div class="text-[10px] mt-1 leading-relaxed text-inkMuted">${c.sub}</div>
+          </div>
+        `;
+      }).join('');
+
+      html += notes.map(n => {
+        const isSelected = stringFromCardId === n.id;
+        return `
+          <div id="bcard-${n.id}" data-cid="${n.id}"
+            style="left:${n.x}px; top:${n.y}px; width:174px;"
+            class="board-card sticky-note p-2.5 ${isSelected ? 'ring-2 ring-stampRed' : ''}">
+            <div class="flex items-center justify-between mb-1">
+              <button onclick="handlePinClick(event, '${n.id}')" title="ربط بخيط أحمر" class="w-5 h-5 rounded-full bg-stampRed text-paper text-[10px] flex items-center justify-center">📌</button>
+              <button onclick="deleteStickyNote(event, '${n.id}')" title="حذف الملاحظة" class="text-xs font-bold text-stampRed hover:text-ink px-1">&times;</button>
+            </div>
+            <textarea oninput="updateStickyText('${n.id}', this.value)" onmousedown="event.stopPropagation()" ontouchstart="event.stopPropagation()" rows="3" placeholder="اكتب ملاحظتك..."
+              class="w-full bg-transparent text-xs font-bold text-ink placeholder-inkMuted focus:outline-none resize-none">${n.text || ''}</textarea>
+          </div>
+        `;
+      }).join('');
+
+      layer.innerHTML = html;
+
+      layer.querySelectorAll('.board-card').forEach(el => {
+        el.addEventListener('mousedown', startBoardDrag);
+        el.addEventListener('touchstart', startBoardDrag, { passive: false });
+      });
+
+      bindBoardViewportEvents();
+      if (!boardView.initialized) {
+        boardView.initialized = true;
+        fitBoardView();
+      } else {
+        applyBoardTransform();
+      }
+      renderBoardStrings();
+    }
+
+    function applyBoardTransform() {
+      const world = document.getElementById('boardWorld');
+      if (!world) return;
+      world.style.transform = `translate(${boardView.panX}px, ${boardView.panY}px) scale(${boardView.scale})`;
+      const lbl = document.getElementById('boardZoomLabel');
+      if (lbl) lbl.textContent = `${Math.round(boardView.scale * 100)}%`;
+    }
+
+    function zoomBoard(delta, pivotX = null, pivotY = null) {
+      const vp = document.getElementById('evidenceBoardCanvas');
+      if (!vp) return;
+      SoundEngine.playSoftTick();
+      const rect = vp.getBoundingClientRect();
+      const px = pivotX !== null ? pivotX : rect.width / 2;
+      const py = pivotY !== null ? pivotY : rect.height / 2;
+
+      const oldScale = boardView.scale;
+      const newScale = Math.max(0.35, Math.min(2.2, +(oldScale + delta).toFixed(3)));
+      if (newScale === oldScale) return;
+
+      const worldX = (px - boardView.panX) / oldScale;
+      const worldY = (py - boardView.panY) / oldScale;
+      boardView.scale = newScale;
+      boardView.panX = px - worldX * newScale;
+      boardView.panY = py - worldY * newScale;
+      applyBoardTransform();
+    }
+
+    function fitBoardView() {
+      const vp = document.getElementById('evidenceBoardCanvas');
+      if (!vp) return;
+      SoundEngine.playSoftTick();
+      const rect = vp.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+
+      const ctx = getActiveContext();
+      const allItems = [...Object.values(ctx.board.cards), ...(ctx.board.notes || [])];
+      if (allItems.length === 0) {
+        boardView.scale = 1;
+        boardView.panX = 0;
+        boardView.panY = 0;
+        applyBoardTransform();
+        return;
+      }
+
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      allItems.forEach(it => {
+        minX = Math.min(minX, it.x);
+        minY = Math.min(minY, it.y);
+        maxX = Math.max(maxX, it.x + 190);
+        maxY = Math.max(maxY, it.y + 135);
+      });
+
+      const contentW = Math.max(260, maxX - minX + 60);
+      const contentH = Math.max(220, maxY - minY + 60);
+      const fitScale = Math.max(0.42, Math.min(1.15, Math.min(rect.width / contentW, rect.height / contentH)));
+
+      boardView.scale = +fitScale.toFixed(3);
+      boardView.panX = (rect.width - (maxX - minX) * boardView.scale) / 2 - minX * boardView.scale;
+      boardView.panY = (rect.height - (maxY - minY) * boardView.scale) / 2 - minY * boardView.scale;
+      applyBoardTransform();
+    }
+
+    function toggleBoardFullscreen() {
+      const vp = document.getElementById('evidenceBoardCanvas');
+      const btn = document.getElementById('boardFullscreenBtn');
+      SoundEngine.playSoftTick();
+      boardView.isFullscreen = !boardView.isFullscreen;
+      vp.classList.toggle('board-fullscreen', boardView.isFullscreen);
+      btn.textContent = boardView.isFullscreen ? '✕' : '⛶';
+      setTimeout(() => fitBoardView(), 60);
+    }
+
+    function bindBoardViewportEvents() {
+      if (boardViewportBound) return;
+      const vp = document.getElementById('evidenceBoardCanvas');
+      if (!vp) return;
+      boardViewportBound = true;
+
+      vp.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const rect = vp.getBoundingClientRect();
+        const delta = e.deltaY < 0 ? 0.14 : -0.14;
+        zoomBoard(delta, e.clientX - rect.left, e.clientY - rect.top);
+      }, { passive: false });
+
+      vp.addEventListener('mousedown', (e) => {
+        if (e.target.closest('.board-card') || e.target.closest('#boardFloatingControls')) return;
+        panState = { startX: e.clientX, startY: e.clientY, origPanX: boardView.panX, origPanY: boardView.panY };
+        vp.classList.add('panning');
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!panState) return;
+        boardView.panX = panState.origPanX + (e.clientX - panState.startX);
+        boardView.panY = panState.origPanY + (e.clientY - panState.startY);
+        applyBoardTransform();
+      });
+
+      window.addEventListener('mouseup', () => {
+        if (panState) {
+          panState = null;
+          vp.classList.remove('panning');
+        }
+      });
+
+      vp.addEventListener('touchstart', (e) => {
+        if (e.target.closest('#boardFloatingControls')) return;
+        if (e.touches.length === 2) {
+          if (e.cancelable) e.preventDefault();
+          panState = null;
+          dragState = null;
+          const dx = e.touches[0].clientX - e.touches[1].clientX;
+          const dy = e.touches[0].clientY - e.touches[1].clientY;
+          const rect = vp.getBoundingClientRect();
+          pinchState = {
+            dist: Math.hypot(dx, dy),
+            scale: boardView.scale,
+            midX: ((e.touches[0].clientX + e.touches[1].clientX) / 2) - rect.left,
+            midY: ((e.touches[0].clientY + e.touches[1].clientY) / 2) - rect.top
+          };
+        } else if (e.touches.length === 1 && !e.target.closest('.board-card')) {
+          panState = {
+            startX: e.touches[0].clientX,
+            startY: e.touches[0].clientY,
+            origPanX: boardView.panX,
+            origPanY: boardView.panY
+          };
+        }
+      }, { passive: false });
+
+      vp.addEventListener('touchmove', (e) => {
+        if (pinchState && e.touches.length === 2) {
+          if (e.cancelable) e.preventDefault();
+          const dx = e.touches[0].clientX - e.touches[1].clientX;
+          const dy = e.touches[0].clientY - e.touches[1].clientY;
+          const newDist = Math.hypot(dx, dy);
+          const ratio = newDist / (pinchState.dist || 1);
+          const targetScale = Math.max(0.35, Math.min(2.2, pinchState.scale * ratio));
+          const delta = targetScale - boardView.scale;
+          zoomBoard(delta, pinchState.midX, pinchState.midY);
+        } else if (panState && e.touches.length === 1) {
+          if (e.cancelable) e.preventDefault();
+          boardView.panX = panState.origPanX + (e.touches[0].clientX - panState.startX);
+          boardView.panY = panState.origPanY + (e.touches[0].clientY - panState.startY);
+          applyBoardTransform();
+        }
+      }, { passive: false });
+
+      vp.addEventListener('touchend', (e) => {
+        if (e.touches.length < 2) pinchState = null;
+        if (e.touches.length === 0) panState = null;
+      });
+    }
+
+    function renderBoardStrings() {
+      const ctx = getActiveContext();
+      const svg = document.getElementById('boardStringsSvg');
+      const strings = ctx.board.strings || [];
+
+      const getCenter = (id) => {
+        const item = ctx.board.cards[id] || (ctx.board.notes || []).find(n => n.id === id);
+        if (!item) return null;
+        return { x: item.x + 88, y: item.y + 18 };
+      };
+
+      svg.innerHTML = strings.map((st, idx) => {
+        const p1 = getCenter(st.from), p2 = getCenter(st.to);
+        if (!p1 || !p2) return '';
+        const mx = (p1.x + p2.x) / 2;
+        const my = (p1.y + p2.y) / 2 + 28;
+        return `<path d="M ${p1.x} ${p1.y} Q ${mx} ${my} ${p2.x} ${p2.y}" fill="none" stroke="#942929" stroke-width="3" stroke-linecap="round" class="red-thread pointer-events-auto" onclick="deleteBoardString(${idx})"><title>اضغط لحذف الخيط الأحمر</title></path>`;
+      }).join('');
+    }
+
+    let dragState = null;
+    function startBoardDrag(e) {
+      if (e.target.tagName === 'BUTTON' || e.target.tagName === 'TEXTAREA') return;
+      SoundEngine.playPinClick();
+      const el = e.currentTarget;
+      const cid = el.dataset.cid;
+      const ctx = getActiveContext();
+      const item = ctx.board.cards[cid] || (ctx.board.notes || []).find(n => n.id === cid);
+      if (!item) return;
+
+      const pt = e.touches ? e.touches[0] : e;
+      dragState = { el, item, startX: pt.clientX, startY: pt.clientY, origX: item.x, origY: item.y };
+
+      window.addEventListener('mousemove', moveBoardDrag);
+      window.addEventListener('mouseup', endBoardDrag);
+      window.addEventListener('touchmove', moveBoardDrag, { passive: false });
+      window.addEventListener('touchend', endBoardDrag);
+    }
+
+    function moveBoardDrag(e) {
+      if (!dragState) return;
+      if (e.cancelable) e.preventDefault();
+      const pt = e.touches ? e.touches[0] : e;
+      const dxWorld = (pt.clientX - dragState.startX) / boardView.scale;
+      const dyWorld = (pt.clientY - dragState.startY) / boardView.scale;
+      const nx = Math.max(10, Math.min(BOARD_W - 195, dragState.origX + dxWorld));
+      const ny = Math.max(10, Math.min(BOARD_H - 120, dragState.origY + dyWorld));
+      dragState.item.x = Math.round(nx);
+      dragState.item.y = Math.round(ny);
+      dragState.el.style.left = `${dragState.item.x}px`;
+      dragState.el.style.top = `${dragState.item.y}px`;
+      renderBoardStrings();
+    }
+
+    function endBoardDrag() {
+      if (!dragState) return;
+      dragState = null;
+      SoundEngine.playPinClick();
+      window.removeEventListener('mousemove', moveBoardDrag);
+      window.removeEventListener('mouseup', endBoardDrag);
+      window.removeEventListener('touchmove', moveBoardDrag);
+      window.removeEventListener('touchend', endBoardDrag);
+      persistAll();
+    }
+
+    function toggleStringMode() {
+      stringMode = !stringMode;
+      stringFromCardId = null;
+      document.getElementById('stringModeState').textContent = stringMode ? 'مفعّل' : 'مغلق';
+      document.getElementById('stringPendingBadge').classList.toggle('hidden', !stringMode);
+      renderEvidenceBoard();
+    }
+
+    function handlePinClick(e, cid) {
+      e.stopPropagation();
+      const ctx = getActiveContext();
+      if (!stringFromCardId) {
+        SoundEngine.playPinClick();
+        stringFromCardId = cid;
+        document.getElementById('stringPendingBadge').classList.remove('hidden');
+        renderEvidenceBoard();
+      } else if (stringFromCardId === cid) {
+        SoundEngine.playSoftTick();
+        stringFromCardId = null;
+        document.getElementById('stringPendingBadge').classList.add('hidden');
+        renderEvidenceBoard();
+      } else {
+        const exists = ctx.board.strings.some(s => (s.from === stringFromCardId && s.to === cid) || (s.from === cid && s.to === stringFromCardId));
+        if (!exists) {
+          SoundEngine.playStringSnap();
+          ctx.board.strings.push({ from: stringFromCardId, to: cid });
+          showToast('تم الربط بخيط أحمر 🧵');
+        }
+        stringFromCardId = null;
+        document.getElementById('stringPendingBadge').classList.add('hidden');
+        persistAll();
+        renderEvidenceBoard();
+      }
+    }
+
+    function deleteBoardString(idx) {
+      const ctx = getActiveContext();
+      ctx.board.strings.splice(idx, 1);
+      SoundEngine.playStringSnap();
+      persistAll();
+      renderBoardStrings();
+      showToast('تم حذف الخيط الأحمر');
+    }
+
+    function addStickyNote() {
+      const ctx = getActiveContext();
+      SoundEngine.playStickyNote();
+      const vp = document.getElementById('evidenceBoardCanvas');
+      const rect = vp ? vp.getBoundingClientRect() : { width: 400, height: 400 };
+      const centerX = Math.max(20, Math.min(BOARD_W - 200, Math.round((rect.width / 2 - boardView.panX) / boardView.scale - 85)));
+      const centerY = Math.max(20, Math.min(BOARD_H - 150, Math.round((rect.height / 2 - boardView.panY) / boardView.scale - 60)));
+      ctx.board.notes.push({
+        id: 'note_' + Date.now(),
+        x: centerX,
+        y: centerY,
+        text: ''
+      });
+      persistAll();
+      renderEvidenceBoard();
+    }
+
+    function updateStickyText(id, val) {
+      const ctx = getActiveContext();
+      const n = ctx.board.notes.find(x => x.id === id);
+      if (n) { n.text = val; persistAll(); }
+    }
+
+    function deleteStickyNote(e, id) {
+      e.stopPropagation();
+      const ctx = getActiveContext();
+      ctx.board.notes = ctx.board.notes.filter(x => x.id !== id);
+      ctx.board.strings = ctx.board.strings.filter(s => s.from !== id && s.to !== id);
+      persistAll();
+      renderEvidenceBoard();
+    }
+
+    function autoArrangeBoard() {
+      const ctx = getActiveContext();
+      let i = 0;
+      Object.values(ctx.board.cards).forEach(c => {
+        c.x = 30 + (i % 4) * 205;
+        c.y = 30 + Math.floor(i / 4) * 155;
+        i++;
+      });
+      persistAll();
+      renderEvidenceBoard();
+      fitBoardView();
+      showToast('تم ترتيب السبورة وملائمتها للشاشة');
+    }
+
+    function clearBoardStrings() {
+      const ctx = getActiveContext();
+      ctx.board.strings = [];
+      persistAll();
+      renderBoardStrings();
+      showToast('تم مسح جميع الخيوط الحمراء');
+    }
+
+    // =========================================================================
+    // 8. INTERACTIVE INTERROGATION ENGINE (ARABIC + IRAQI DIALECT)
+    // =========================================================================
+    function generateInterroResponse(suspect, userMsg, ev) {
+      const ctx = getActiveContext();
+      const msg = userMsg.toLowerCase();
+
+      if (ev) {
+        if (suspect.isKiller && (ev.isKey || ev.isSignature)) {
+          SoundFX.heartbeat();
+          return {
+            reply: `مـ.. ماذا؟! من أين حصلت على (${ev.title})؟! أنا.. هذا مستحيل! لا يمكن أن يثبت هذا شيئاً ضدي، بالتأكيد هناك خطأ أو فخ لتوريطي!`,
+            stressDelta: 32, patienceDelta: -15, emotion: 'مرتبك بشدة!'
+          };
+        }
+        if (suspect.isWitness && appMode === 'serial') {
+          const sig = ctx.c.signatureClue;
+          collectClue(sig.id, `🩸 توقيع القاتل: ${sig.title}`, sig.desc, true, true);
+          return {
+            reply: `حسناً سأخبرك بالحقيقة! عندما رأيت (${ctx.arc.codename}) يهرب، لاحظت بوضوح (${sig.title})! أرجوك لا تخبر أحداً أنني تكلمت!`,
+            stressDelta: 10, patienceDelta: -5, emotion: 'خائف'
+          };
+        }
+        if (suspect.isKiller) {
+          return { reply: `هذا الدليل لا يخصني أيها المحقق! توقف عن تضييع وقتي باتهامات عشوائية.`, stressDelta: 10, patienceDelta: -22, emotion: 'دفاعي' };
+        }
+        return {
+          reply: `ليس لي علاقة بهذا الدليل! لكن إن كنت تبحث عن الحقيقة، دقّق في التناقضات بين الأقوال وسجل الدخول.`,
+          stressDelta: 5, patienceDelta: -18, emotion: 'متوتر'
+        };
+      }
+
+      if (msg.includes('وين') || msg.includes('أين') || msg.includes('وقت') || msg.includes('مكان')) {
+        return { reply: suspect.alibi, stressDelta: suspect.isKiller ? 10 : 0, patienceDelta: -12, emotion: suspect.isKiller ? 'دفاعي' : 'هادئ' };
+      }
+      if (msg.includes('علاق') || msg.includes('ضحية') || msg.includes('دافع')) {
+        return {
+          reply: suspect.isKiller
+            ? `علاقتي بالضحية كانت عادية تماماً! لم يكن بيننا أي سبب للقتل.`
+            : `بصراحة، كنت أخفي أمراً شخصياً (${suspect.secret}) لكن هذا لا يعني أنني قتلت أحداً!`,
+          stressDelta: suspect.isKiller ? 14 : 6, patienceDelta: -14, emotion: 'متوتر'
+        };
+      }
+      if (msg.includes('غريب') || msg.includes('شفت') || msg.includes('رأيت') || msg.includes('توقيع') || msg.includes('سلاح')) {
+        if (appMode === 'serial' && suspect.isWitness) {
+          return { reply: `رأيت ظلاً غامضاً يهرب من المكان! لو عندك دليل من مسرح الجريمة قدّمه لي الآن حتى أتذكر التفصيل الذي لمحته!`, stressDelta: 8, patienceDelta: -8, emotion: 'خائف' };
+        }
+        return {
+          reply: suspect.isKiller
+            ? `لم أرَ شيئاً غريباً ولم أسمع أي صوت! لماذا تسألني أنا؟`
+            : `المكان كان مريباً تلك الليلة، أنصحك بفحص سجل الدخول والصور بدقة.`,
+          stressDelta: suspect.isKiller ? 12 : 0, patienceDelta: -12, emotion: suspect.isKiller ? 'دفاعي' : 'هادئ'
+        };
+      }
+      if (msg.includes('كذب') || msg.includes('قاتل') || msg.includes('متوتر')) {
+        return {
+          reply: suspect.isKiller
+            ? `كفى اتهامات بلا دليل! إن كان لديك دليل مادي فقدّمه على الطاولة الآن وإلا سأطلب محامي!`
+            : `أنا بريء وتكرار اتهامي بدون دليل ينفد صبري!`,
+          stressDelta: suspect.isKiller ? 18 : 10, patienceDelta: -22, emotion: 'غاضب'
+        };
+      }
+      return {
+        reply: `قلت لك كل ما أعرفه أيها المحقق (${suspect.alibi}). إن كان لديك دليل حقيقي واجهني به.`,
+        stressDelta: 4, patienceDelta: -15, emotion: 'هادئ'
+      };
+    }
+
+    function sendInterroTurn(text, evObj = null) {
+      const ctx = getActiveContext();
+      const s = ctx.suspects.find(x => x.id === ctx.activeSuspectId);
+      const st = ctx.interro[s.id];
+      if (!s || st.patience <= 0) return;
+
+      st.messages.push({ role: 'detective', text });
+      const res = generateInterroResponse(s, text, evObj);
+      st.messages.push({ role: 'suspect', text: res.reply });
+      st.stress = Math.max(0, Math.min(100, st.stress + res.stressDelta));
+      st.patience = Math.max(0, Math.min(100, st.patience + res.patienceDelta));
+      st.emotion = res.emotion;
+
+      if (st.patience <= 0) {
+        SoundEngine.playLawyerSlam();
+        st.messages.push({ role: 'system', text: '🚫 لن أتكلم حرفاً آخر إلا بحضور محامي! (تم إغلاق الاستجواب مع هذا المتهم)' });
+      } else if (st.stress >= 65) {
+        SoundEngine.playTensionPulse();
+      } else {
+        SoundEngine.playTypewriter();
+      }
+      persistAll();
+      renderInterrogation();
+    }
+
+    function askQuick(q) { sendInterroTurn(q, null); }
+    function submitChat(e) {
+      e.preventDefault();
+      const inp = document.getElementById('interroInput');
+      const v = inp.value.trim();
+      if (!v) return;
+      inp.value = '';
+      sendInterroTurn(v, null);
+    }
+
+    function toggleConfrontDrawer() {
+      document.getElementById('confrontDrawer').classList.toggle('hidden');
+      renderConfrontGrid();
+    }
+
+    function renderConfrontGrid() {
+      const ctx = getActiveContext();
+      const items = Object.values(ctx.discovered);
+      if (appMode === 'serial' && ctx.arc) {
+        ctx.arc.collectedSignatures.forEach(sig => {
+          if (!items.some(x => x.id === sig.id)) items.push({ id: sig.id, title: `🩸 ${sig.title}`, desc: sig.desc, isKey: true, isSignature: true });
+        });
+      }
+      document.getElementById('confrontCount').textContent = items.length;
+      const grid = document.getElementById('confrontGrid');
+      if (items.length === 0) {
+        grid.innerHTML = `<div class="col-span-2 text-xs text-slate-400 p-2">لم تجمع أي أدلة بعد! افحص مسرح الجريمة أو الهاتف أولاً.</div>`;
+      } else {
+        grid.innerHTML = items.map(ev => `
+          <button onclick="confrontSuspect('${ev.id}')" class="text-right p-2 rounded-xl bg-desk hover:bg-amberLamp/15 border border-deskBorder hover:border-amberLamp text-xs transition">
+            <div class="font-extrabold text-amber-200">${ev.title}</div>
+          </button>
+        `).join('');
+      }
+    }
+
+    function confrontSuspect(evId) {
+      const ctx = getActiveContext();
+      let ev = ctx.discovered[evId];
+      if (!ev && appMode === 'serial') {
+        const sig = ctx.arc.collectedSignatures.find(s => s.id === evId);
+        if (sig) ev = { id: sig.id, title: `🩸 ${sig.title}`, desc: sig.desc, isKey: true, isSignature: true };
+      }
+      if (!ev) return;
+      SoundEngine.playEvidenceSlam();
+      document.getElementById('confrontDrawer').classList.add('hidden');
+      const stage = document.getElementById('interroStage');
+      const ov = document.getElementById('interroSlamOverlay');
+      stage.classList.add('slam-shake');
+      ov.classList.remove('hidden');
+      setTimeout(() => { stage.classList.remove('slam-shake'); ov.classList.add('hidden'); }, 850);
+      sendInterroTurn(`🗂️ [مواجهة بالدليل: ${ev.title}] — ما تفسيرك لهذا؟`, ev);
+    }
+
+    // =========================================================================
+    // 9. UI RENDERING (ALL TABS + ACCUSATION + SERIAL SHOWDOWN)
+    // =========================================================================
+    function switchTab(tabId) {
+      if (activeTab !== tabId) SoundEngine.playPageFlip();
+      activeTab = tabId;
+      document.querySelectorAll('.tab-section').forEach(s => s.classList.add('hidden'));
+      document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.className = b.dataset.tab === tabId
+          ? 'tab-btn px-3 py-1.5 rounded-[2px] text-xs sm:text-sm font-bold transition bg-paper text-ink border border-[#b8ac95]'
+          : 'tab-btn px-3 py-1.5 rounded-[2px] text-xs sm:text-sm font-bold transition bg-panelMid text-[#c7bfb0] hover:bg-borderMuted border border-borderMuted';
+      });
+      if (tabId === 'board') renderEvidenceBoard();
+      if (tabId === 'interrogation') renderInterrogation();
+      if (tabId === 'accuse') renderAccuseTab();
+    }
+
+    function renderAll() {
+      const ctx = getActiveContext();
+      ensureInterroInit(ctx);
+
+      document.getElementById('hudRankBadge').textContent = getRank(saveData.xp);
+      document.getElementById('hudXP').textContent = `${saveData.xp} XP`;
+      document.getElementById('hudNormalSolved').textContent = saveData.normalSolved;
+      document.getElementById('hudSerialCaught').textContent = saveData.serialCampaign.capturedKillers.length;
+      document.getElementById('serialLevelPill').textContent = `L${saveData.serialCampaign.level}`;
+
+      document.getElementById('modeBtn-normal').className = appMode === 'normal'
+        ? 'px-3 py-1.5 rounded-[2px] text-xs font-bold bg-paper text-ink transition flex items-center gap-1.5'
+        : 'px-3 py-1.5 rounded-[2px] text-xs font-bold text-[#b3aa9b] hover:text-paper transition flex items-center gap-1.5';
+      document.getElementById('modeBtn-serial').className = appMode === 'serial'
+        ? 'px-3 py-1.5 rounded-[2px] text-xs font-bold bg-stampRed text-paper transition flex items-center gap-1.5'
+        : 'px-3 py-1.5 rounded-[2px] text-xs font-bold text-[#b3aa9b] hover:text-paper transition flex items-center gap-1.5';
+
+      document.getElementById('newNormalCaseBtn').classList.toggle('hidden', appMode === 'serial');
+      document.getElementById('accuseTabLabel').textContent = appMode === 'serial' ? 'كشف القاتل المتسلسل' : 'الاتهام النهائي';
+
+      const skBanner = document.getElementById('serialCampaignBanner');
+      if (appMode === 'serial') {
+        const arc = ctx.arc;
+        skBanner.classList.remove('hidden');
+        document.getElementById('skTierBadge').textContent = `المستوى ${arc.level} — ${arc.tierName}`;
+        document.getElementById('skCodename').textContent = `القاتل المتسلسل: ${arc.codename}`;
+        document.getElementById('skProgressPill').textContent = arc.inShowdown
+          ? 'المواجهة النهائية'
+          : `الجريمة ${arc.currentCaseIndex + 1} من ${arc.totalCases}`;
+
+        const currentSigFound = !arc.inShowdown && arc.collectedSignatures.some(s => s.id === ctx.c.signatureClue.id);
+        document.getElementById('skAdvanceBtn').classList.toggle('hidden', !currentSigFound || arc.inShowdown);
+        document.getElementById('skEnterShowdownBtn').classList.toggle('hidden', !arc.inShowdown);
+
+        const strip = document.getElementById('skSignatureStrip');
+        strip.innerHTML = arc.collectedSignatures.length === 0
+          ? `<span class="text-xs text-[#8f877b]">لم تُكتشف أي توقيعات بعد — افحص مسرح الجريمة أو استجوب الشاهد.</span>`
+          : arc.collectedSignatures.map(s => `<span class="text-xs font-bold px-2.5 py-1 rounded-[2px] bg-paper text-stampRed border border-stampRed">${s.title} (${s.traitVal})</span>`).join('');
+      } else {
+        skBanner.classList.add('hidden');
+      }
+
+      const c = ctx.c;
+      document.getElementById('briefCode').textContent = appMode === 'normal' ? `CASE #${c.caseNum}` : `LINKED #${(c.index ?? 0) + 1}`;
+      document.getElementById('briefLocation').textContent = c.loc.name;
+      document.getElementById('briefTod').textContent = c.tod;
+      document.getElementById('briefHeadline').textContent = appMode === 'serial' && ctx.arc.inShowdown
+        ? `المواجهة النهائية: كشف هوية (${ctx.arc.codename})`
+        : `مقتل ${c.victim} في ${c.loc.room}`;
+      document.getElementById('briefDesc').textContent = appMode === 'serial' && ctx.arc.inShowdown
+        ? `لقد جمعت كل التوقيعات السرية عبر ${ctx.arc.totalCases} جرائم. قارن ملفات المشتبهين الكبار واستجوبهم لتحديد القاتل المتسلسل الحقيقي.`
+        : `تحقيق في ${c.loc.name}. اجمع الأدلة، نظّمها بالخيوط الحمراء على سبورة الأدلة، واستجوب المتهمين لكشف الحقيقة.`;
+      document.getElementById('briefCluesCount').textContent = `${Object.keys(ctx.discovered).length} دليل`;
+
+      document.getElementById('sceneRoomName').textContent = c.loc.room;
+      const visualId = appMode === 'serial' ? 'serial' : c.scenario.id;
+      document.getElementById('crimeSceneViewport').innerHTML = renderCrimeSceneSVG(c.loc, visualId, c) + c.hotspots.map(h => {
+        const found = !!ctx.discovered[h.id];
+        return `<button onclick="inspectHotspot('${h.id}')" title="${h.title}"
+          class="hotspot-dot ${found ? 'hotspot-found bg-archGreen text-paper' : (h.isSignature ? 'bg-stampRed text-paper' : 'bg-paper text-ink')} ${ctx.subtleHotspots && !found ? 'hotspot-subtle' : ''} absolute w-7 h-7 rounded-[2px] font-bold text-xs flex items-center justify-center border-2 border-ink typewriter-code"
+          style="left:${h.x}%; top:${h.y}%;">${h.num}</button>`;
+      }).join('');
+      const foundHs = c.hotspots.filter(h => ctx.discovered[h.id]).length;
+      document.getElementById('sceneFoundBadge').textContent = `${foundHs} / ${c.hotspots.length}`;
+      document.getElementById('sceneClueChips').innerHTML = c.hotspots.map(h => {
+        const found = !!ctx.discovered[h.id];
+        return `<button onclick="inspectHotspot('${h.id}')" class="px-2.5 py-1 rounded-[2px] text-xs font-bold border transition ${found ? 'bg-archGreen text-paper border-archGreen' : 'bg-paperAged border-[#b8ac95] text-inkMuted'}">${found ? '✓' : h.num + '.'} ${h.title}</button>`;
+      }).join('');
+
+      document.getElementById('suspectsSectionTitle').textContent = (appMode === 'serial' && ctx.arc.inShowdown)
+        ? `المشتبه بهم الكبار في مطاردة (${ctx.arc.codename})`
+        : 'ملفات المتهمين وفحص الصور';
+      document.getElementById('suspectsGrid').innerHTML = ctx.suspects.map(s => `
+        <div class="paper-sheet p-4 space-y-3 flex flex-col justify-between">
+          <div class="flex items-start gap-3">
+            <div onclick="openZoomModal('${s.id}')" class="w-24 h-24 rounded-[2px] overflow-hidden border-2 border-ink bg-[#d4cab5] shrink-0 cursor-zoom-in">
+              ${renderPortraitSVG(s, (ctx.interro[s.id]?.stress || 15), false)}
+            </div>
+            <div class="space-y-1 flex-1">
+              <div class="flex items-center justify-between gap-1">
+                <h4 class="font-bold text-base text-ink">${s.name}</h4>
+                <span class="text-[10px] font-bold px-1.5 py-0.5 border border-stampRed text-stampRed rounded-[2px]">متهم</span>
+              </div>
+              <div class="text-xs text-penBlue font-bold">${s.role}</div>
+              <p class="text-xs text-inkMuted leading-relaxed">${s.alibi}</p>
+            </div>
+          </div>
+          ${s.traits ? `
+            <div class="paper-sub p-2.5 space-y-1 text-[11px]">
+              <div class="font-bold text-ink mb-1">بطاقة السمات الشخصية:</div>
+              ${Object.entries(s.traits).map(([k, v]) => {
+                const ax = SK_TRAIT_AXES.find(a => a.key === k);
+                return `<div class="flex justify-between gap-2"><span class="text-inkMuted">${ax ? ax.label : k}:</span><span class="font-bold text-ink">${v}</span></div>`;
+              }).join('')}
+            </div>
+          ` : ''}
+          <div class="flex gap-2 pt-2 border-t border-[#bfb39b]">
+            <button onclick="openZoomModal('${s.id}')" class="flex-1 py-2 rounded-[2px] bg-paperAged hover:bg-[#d6cbb3] border border-[#a89c84] text-ink text-xs font-bold">فحص الصورة</button>
+            <button onclick="selectSuspectForInterro('${s.id}')" class="flex-1 py-2 rounded-[2px] bg-penBlue hover:bg-[#375b78] text-paper text-xs font-bold">استجواب</button>
+          </div>
+        </div>
+      `).join('');
+
+      renderPhoneTab();
+
+      document.getElementById('forensicBody').innerHTML = `
+        <div class="paper-sub p-3.5 border-r-4 border-r-ink"><strong class="text-ink block mb-1">1. وقت الوفاة المقدر:</strong> ${c.forensic.tod}</div>
+        <div class="paper-sub p-3.5 border-r-4 border-r-stampRed"><strong class="text-stampRed block mb-1">2. سبب الوفاة:</strong> ${c.forensic.cause}</div>
+        <div class="paper-sub p-3.5 border-r-4 border-r-archGreen"><strong class="text-archGreen block mb-1">3. الأثر الجنائي:</strong> ${c.forensic.detail}</div>
+        <div class="paper-sub p-3.5 border-r-4 border-r-penBlue"><strong class="text-penBlue block mb-1">4. المخطط والمسار:</strong> ${c.forensic.mapHint}</div>
+      `;
+      document.getElementById('mapLocTag').textContent = c.loc.name;
+      document.getElementById('mapSvgWrap').innerHTML = renderMapSVG(c.loc, c.tod);
+
+      if (activeTab === 'interrogation') renderInterrogation();
+      if (activeTab === 'board') renderEvidenceBoard();
+      if (activeTab === 'accuse') renderAccuseTab();
+    }
+
+    function inspectHotspot(id) {
+      const ctx = getActiveContext();
+      const h = ctx.c.hotspots.find(x => x.id === id);
+      if (!h) return;
+      collectClue(h.id, h.title, h.desc, h.isKey, h.isSignature);
+      document.getElementById('sceneInspectorBox').innerHTML = `
+        <div class="paper-sub p-4 border-r-4 ${h.isSignature ? 'border-r-stampRed' : 'border-r-penBlue'} space-y-2 fade-in">
+          <h4 class="font-bold ${h.isSignature ? 'text-stampRed' : 'text-ink'} text-base">${h.num}. ${h.title}</h4>
+          <p class="text-inkMuted text-xs sm:text-sm leading-relaxed">${h.desc}</p>
+          <div class="text-[11px] text-archGreen font-bold">✓ تم تعليقه تلقائياً على سبورة الأدلة.</div>
+        </div>
+      `;
+    }
+
+    function openZoomModal(id) {
+      const ctx = getActiveContext();
+      const s = ctx.suspects.find(x => x.id === id);
+      if (!s) return;
+      SoundEngine.playCameraShutter();
+      document.getElementById('zoomTitle').textContent = `فحص دقيق لصورة: ${s.name}`;
+      document.getElementById('zoomSvgWrap').innerHTML = renderPortraitSVG(s, ctx.interro[s.id]?.stress || 15, true);
+      let info = 'فحص دقيق للصورة: لا توجد آثار حبر أو خدوش أو تمزّق غير طبيعي.';
+      if (appMode === 'normal' && s.isKiller) {
+        info = `⚠️ اكتشاف بصري حاسم: ${ctx.c.scenario.zoomDesc}`;
+        collectClue('n_portrait_visual', `دليل بصري في صورة ${s.name}`, ctx.c.scenario.zoomDesc, true, false);
+      } else if (appMode === 'serial' && s.traits) {
+        info = `علامات مرئية في الصورة: ${s.traits.accessory || ''} — ${s.traits.trace || ''}`;
+      }
+      document.getElementById('zoomInfoBox').textContent = info;
+      document.getElementById('zoomModal').classList.remove('hidden');
+      document.getElementById('zoomModal').classList.add('flex');
+    }
+    function closeZoomModal() {
+      document.getElementById('zoomModal').classList.add('hidden');
+      document.getElementById('zoomModal').classList.remove('flex');
+    }
+
+    function switchPhoneSub(sub) {
+      if (appMode === 'normal') normalState.phoneSub = sub;
+      else serialUI.phoneSub = sub;
+      renderPhoneTab();
+    }
+
+    function renderPhoneTab() {
+      const ctx = getActiveContext();
+      const sub = ctx.phoneSub;
+      ['chats', 'calls', 'access'].forEach(t => {
+        document.getElementById(`phoneTab-${t}`).className = sub === t
+          ? 'py-2 rounded-[2px] text-xs sm:text-sm font-bold bg-paper text-ink transition'
+          : 'py-2 rounded-[2px] text-xs sm:text-sm font-bold text-[#b3aa9b] hover:text-paper transition';
+      });
+      const area = document.getElementById('phoneBodyArea');
+      const c = ctx.c;
+      if (sub === 'chats') {
+        area.innerHTML = `<div class="space-y-3">${c.chats.map(ch => `
+          <div class="paper-sheet p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2 border-b border-[#bfb39b] pb-2">
+              <span class="text-xs font-bold text-ink">${ch.name} — ${ch.sub}</span>
+              <button onclick="collectClue('${ch.id}', '${ch.clueTitle}', '${ch.clueDesc}', ${!!ch.isKey}, false)" class="px-2.5 py-1 rounded-[2px] bg-archGreen hover:bg-[#416b53] text-paper text-[11px] font-bold">تعليق بالسبورة</button>
+            </div>
+            ${ch.messages.map(m => `<div class="p-2.5 rounded-[2px] text-xs sm:text-sm ${m.from === 'me' ? 'bg-penBlue text-paper' : 'paper-sub text-ink'}"><div class="text-[10px] font-bold opacity-80">${m.sender} (${m.time})</div><div>${m.text}</div></div>`).join('')}
+          </div>
+        `).join('')}</div>`;
+      } else if (sub === 'calls') {
+        area.innerHTML = `<div class="space-y-2">${c.calls.map(cl => `<div class="paper-sheet p-3.5 flex items-center justify-between gap-2"><div><div class="font-bold text-sm text-ink">${cl.name} <span class="text-xs text-penBlue">(${cl.type})</span></div><div class="text-xs text-inkMuted">${cl.note}</div></div><span class="text-xs font-bold text-stampRed typewriter-code">${cl.time}</span></div>`).join('')}</div>`;
+      } else {
+        area.innerHTML = `<div class="space-y-3">${c.accessLogs.map(al => `
+          <div class="paper-sheet p-4 border-r-4 ${al.isKey ? 'border-r-stampRed' : 'border-r-archGreen'} space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold ${al.isKey ? 'text-stampRed' : 'text-archGreen'} typewriter-code">${al.status} — ${al.time}</span>
+              ${al.isKey ? `<button onclick="collectClue('${al.id}', '${al.clueTitle}', '${al.clueDesc}', true, false)" class="px-2.5 py-1 rounded-[2px] bg-stampRed text-paper text-[11px] font-bold">تعليق بالسبورة</button>` : ''}
+            </div>
+            <p class="text-xs sm:text-sm text-ink">${al.text}</p>
+          </div>
+        `).join('')}</div>`;
+      }
+    }
+
+    function showMapInfo(title, desc) {
+      document.getElementById('mapRoomInfo').innerHTML = `<strong class="text-amberLamp block mb-1">📍 ${title}</strong><span>${desc}</span>`;
+    }
+
+    function selectSuspectForInterro(id) {
+      if (appMode === 'normal') normalState.activeSuspectId = id;
+      else serialUI.activeSuspectId = id;
+      switchTab('interrogation');
+    }
+
+    function renderInterrogation() {
+      const ctx = getActiveContext();
+      ensureInterroInit(ctx);
+      const s = ctx.suspects.find(x => x.id === ctx.activeSuspectId) || ctx.suspects[0];
+      const st = ctx.interro[s.id];
+
+      document.getElementById('interroSuspectStrip').innerHTML = ctx.suspects.map(x => {
+        const active = x.id === s.id;
+        const locked = (ctx.interro[x.id]?.patience || 100) <= 0;
+        return `<button onclick="selectSuspectForInterro('${x.id}')" class="shrink-0 px-3 py-2 rounded-[2px] border text-xs flex items-center gap-2 transition ${active ? 'bg-paper border-ink text-ink font-bold' : 'bg-panelMid border-borderMuted text-[#c7bfb0]'}"><span class="w-2 h-2 rounded-full ${locked ? 'bg-stampRed' : 'bg-archGreen'}"></span><span>${x.name}</span></button>`;
+      }).join('');
+
+      document.getElementById('interroName').textContent = s.name;
+      document.getElementById('interroRole').textContent = s.role;
+      document.getElementById('interroEmotion').textContent = st.emotion;
+      document.getElementById('interroPortraitSvg').innerHTML = renderPortraitSVG(s, st.stress, false);
+
+      const sBar = document.getElementById('stressBar');
+      sBar.style.width = `${st.stress}%`;
+      sBar.className = `h-full transition-all duration-300 ${st.stress >= 65 ? 'bg-stampRed' : st.stress >= 35 ? 'bg-brass' : 'bg-archGreen'}`;
+      document.getElementById('stressText').textContent = `${st.stress}%`;
+      document.getElementById('patienceBar').style.width = `${st.patience}%`;
+      document.getElementById('patienceText').textContent = `${st.patience}%`;
+
+      const feed = document.getElementById('interroFeed');
+      feed.innerHTML = st.messages.map(m => `
+        <div class="flex ${m.role === 'detective' ? 'justify-start' : 'justify-end'} fade-in">
+          <div class="max-w-[85%] rounded-[2px] px-4 py-2.5 text-xs sm:text-sm leading-relaxed ${m.role === 'detective' ? 'bg-penBlue text-paper border border-[#3e6482]' : m.role === 'system' ? 'bg-stampRed text-paper mx-auto font-bold text-center' : 'paper-sheet text-ink'}">${m.text}</div>
+        </div>
+      `).join('');
+      feed.scrollTop = feed.scrollHeight;
+
+      const locked = st.patience <= 0;
+      document.getElementById('interroInput').disabled = locked;
+      document.getElementById('interroSendBtn').disabled = locked;
+      document.getElementById('interroInput').placeholder = locked ? 'المتهم يطلب محاميه!' : 'اكتب سؤالك هنا (بالفصحى أو العراقية)...';
+      renderConfrontGrid();
+    }
+
+    function advanceSerialCase() {
+      const arc = saveData.serialCampaign.activeKiller;
+      if (arc.currentCaseIndex + 1 < arc.totalCases) {
+        SoundEngine.playPageFlip();
+        arc.currentCaseIndex += 1;
+        serialUI.activeSuspectId = null;
+        persistAll();
+        syncBoardCards();
+        renderAll();
+        switchTab('scene');
+        showToast(`تم الانتقال إلى الجريمة ${arc.currentCaseIndex + 1} من ${arc.totalCases} في مطاردة (${arc.codename})!`);
+      } else {
+        SoundEngine.playSerialAlert();
+        arc.inShowdown = true;
+        serialUI.activeSuspectId = arc.mastermindLineup[0].id;
+        persistAll();
+        syncBoardCards();
+        renderAll();
+        switchTab('accuse');
+        showToast(`🎯 بدأت المواجهة النهائية لكشف القاتل المتسلسل (${arc.codename})!`);
+      }
+    }
+
+    function renderAccuseTab() {
+      const box = document.getElementById('accuseMainContainer');
+      const ctx = getActiveContext();
+
+      if (appMode === 'normal') {
+        if (normalState.solved) {
+          box.innerHTML = `
+            <div class="paper-sheet p-6 text-center space-y-4 fade-in">
+              <div class="inline-block official-stamp-green stamp-slam px-6 py-2 text-2xl">مغلق — قضية محلولة</div>
+              <h2 class="text-2xl font-bold text-ink">القاتل هو <span class="text-stampRed">${normalCase.killerName}</span> (+120 XP)</h2>
+              <button onclick="startFreshNormalCase(true)" class="px-8 py-3 rounded-[2px] bg-penBlue hover:bg-[#375b78] text-paper font-bold text-sm">فتح قضية عادية جديدة</button>
+            </div>`;
+          return;
+        }
+        box.innerHTML = `
+          <div class="paper-sheet p-5 sm:p-6 space-y-5">
+            <h3 class="text-xl font-bold text-ink border-b-2 border-ink pb-3">مذكرة الاتهام النهائي (المود العادي)</h3>
+            <div class="space-y-2">
+              <label class="text-sm font-bold text-ink">1. اختر القاتل:</label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${normalCase.suspects.map(s => `
+                <button onclick="normalState.accuseSuspectId='${s.id}'; renderAccuseTab();" class="p-3 rounded-[2px] border text-right flex justify-between text-xs sm:text-sm ${normalState.accuseSuspectId === s.id ? 'bg-stampRed border-stampRed text-paper font-bold' : 'bg-paperAged border-[#b8ac95] text-ink'}"><span>${s.name}</span><span>${normalState.accuseSuspectId === s.id ? '■' : '□'}</span></button>
+              `).join('')}</div>
+            </div>
+            <div class="space-y-2">
+              <label class="text-sm font-bold text-ink">2. اختر 3 أدلة دامغة (${normalState.accuseProofIds.length}/3):</label>
+              <div class="space-y-2">${normalCase.proofs.map(p => {
+                const act = normalState.accuseProofIds.includes(p.id);
+                return `<button onclick="toggleNormalProof('${p.id}')" class="w-full p-3 rounded-[2px] border text-right text-xs sm:text-sm flex gap-2 ${act ? 'bg-penBlue border-penBlue text-paper font-bold' : 'bg-paperAged border-[#b8ac95] text-ink'}"><span>${act ? '✓' : '□'}</span><span>${p.text}</span></button>`;
+              }).join('')}</div>
+            </div>
+            <div id="normalAccuseFb" class="hidden p-3.5 rounded-[2px] text-sm"></div>
+            <div class="flex justify-end"><button onclick="submitNormalAccusation()" class="px-6 py-3 rounded-[2px] bg-stampRed hover:bg-[#a83232] text-paper font-bold text-sm">إصدار مذكرة الاعتقال</button></div>
+          </div>`;
+      } else {
+        const arc = ctx.arc;
+        if (!arc.inShowdown) {
+          box.innerHTML = `
+            <div class="paper-sheet p-6 text-center space-y-4">
+              <div class="official-stamp inline-block px-3 py-1 text-sm">قيد المطاردة</div>
+              <h3 class="text-xl font-bold text-ink">مطاردة (${arc.codename}) لا تزال جارية</h3>
+              <p class="text-sm text-inkMuted max-w-lg mx-auto">أكمل جمع التوقيعات السرية من جميع الجرائم المترابطة (${arc.collectedSignatures.length} من ${arc.totalCases}) حتى تُفتح لك المواجهة النهائية.</p>
+              <button onclick="switchTab('scene')" class="px-6 py-2.5 rounded-[2px] bg-penBlue text-paper font-bold text-sm">العودة لمسرح الجريمة الحالي</button>
+            </div>`;
+          return;
+        }
+        box.innerHTML = `
+          <div class="paper-sheet p-5 sm:p-6 space-y-5 border-t-4 border-t-stampRed">
+            <div class="border-b-2 border-ink pb-3">
+              <span class="text-xs font-bold text-stampRed">المستوى ${arc.level} (${arc.tierName}) — المواجهة النهائية</span>
+              <h3 class="text-xl sm:text-2xl font-bold text-ink">كشف هوية القاتل المتسلسل: ${arc.codename}</h3>
+              <p class="text-xs sm:text-sm text-inkMuted mt-1">قارن التوقيعات السرية التي جمعتها مع ملفات المشتبه بهم الكبار لتحديد الشخص الوحيد المطابق لجميع التوقيعات.</p>
+            </div>
+            <div class="paper-sub p-3.5 border-r-4 border-r-stampRed space-y-1.5">
+              <div class="text-xs font-bold text-ink">التوقيعات المجمّعة (${arc.collectedSignatures.length}):</div>
+              <div class="flex flex-wrap gap-2">${arc.collectedSignatures.map(s => `<span class="text-xs px-2.5 py-1 rounded-[2px] bg-paperCard border border-stampRed text-stampRed font-bold">${s.traitLabel}: ${s.traitVal}</span>`).join('')}</div>
+            </div>
+            <div class="space-y-2">
+              <label class="text-sm font-bold text-ink">اختر القاتل المتسلسل الحقيقي:</label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${arc.mastermindLineup.map(m => `
+                <button onclick="serialUI.accuseMastermindId='${m.id}'; renderAccuseTab();" class="p-3 rounded-[2px] border text-right flex justify-between text-xs sm:text-sm ${serialUI.accuseMastermindId === m.id ? 'bg-stampRed border-stampRed text-paper font-bold' : 'bg-paperAged border-[#b8ac95] text-ink'}"><span>${m.name} <span class="text-[11px] opacity-80">(${m.role})</span></span><span>${serialUI.accuseMastermindId === m.id ? '■' : '□'}</span></button>
+              `).join('')}</div>
+            </div>
+            <div id="serialAccuseFb" class="hidden p-3.5 rounded-[2px] text-sm"></div>
+            <div class="flex justify-end"><button onclick="submitSerialAccusation()" class="px-6 py-3 rounded-[2px] bg-stampRed hover:bg-[#a83232] text-paper font-bold text-sm">القبض على القاتل المتسلسل</button></div>
+          </div>`;
+      }
+    }
+
+    function toggleNormalProof(id) {
+      const arr = normalState.accuseProofIds;
+      const i = arr.indexOf(id);
+      if (i >= 0) arr.splice(i, 1);
+      else if (arr.length < 3) arr.push(id);
+      else showToast('اختر 3 أدلة فقط.');
+      renderAccuseTab();
+    }
+
+    function submitNormalAccusation() {
+      const fb = document.getElementById('normalAccuseFb');
+      fb.classList.remove('hidden');
+      if (!normalState.accuseSuspectId || normalState.accuseProofIds.length !== 3) {
+        fb.className = 'p-3.5 rounded-xl text-sm bg-amberLamp/15 border border-amberLamp text-amber-200';
+        fb.textContent = 'اختر القاتل و3 أدلة أولاً.';
+        return;
+      }
+      const correctIds = normalCase.proofs.filter(p => p.correct).map(p => p.id);
+      if (normalState.accuseSuspectId !== normalCase.killerId || !correctIds.every(id => normalState.accuseProofIds.includes(id))) {
+        SoundEngine.playCaseFailed();
+        fb.className = 'p-3.5 rounded-xl text-sm bg-crimson/20 border border-crimson text-red-200';
+        fb.textContent = '❌ الاتهام أو الأدلة غير مكتملة! راجع سبورة الأدلة وسجل الدخول وصورة القاتل.';
+        return;
+      }
+      SoundEngine.playCaseSolved();
+      normalState.solved = true;
+      saveData.normalSolved += 1;
+      saveData.xp += 120;
+      persistAll();
+      renderAll();
+    }
+
+    function submitSerialAccusation() {
+      const arc = saveData.serialCampaign.activeKiller;
+      const fb = document.getElementById('serialAccuseFb');
+      fb.classList.remove('hidden');
+      if (!serialUI.accuseMastermindId) {
+        fb.className = 'p-3.5 rounded-xl text-sm bg-amberLamp/15 border border-amberLamp text-amber-200';
+        fb.textContent = 'اختر اسم القاتل المتسلسل أولاً.';
+        return;
+      }
+      if (serialUI.accuseMastermindId !== arc.trueMastermindId) {
+        SoundEngine.playCaseFailed();
+        fb.className = 'p-3.5 rounded-xl text-sm bg-crimson/20 border border-crimson text-red-200';
+        fb.textContent = '❌ هذا الشخص لا يطابق جميع التوقيعات السرية التي جمعتها! راجع ملفات المشتبه بهم في تبويب "المتهمون".';
+        return;
+      }
+      SoundEngine.playCaseSolved();
+      const rewardXP = 200 + arc.level * 60;
+      saveData.xp += rewardXP;
+      saveData.serialCampaign.capturedKillers.unshift({
+        codename: arc.codename,
+        realName: arc.trueMastermindName,
+        level: arc.level,
+        tierName: arc.tierName,
+        casesSolved: arc.totalCases,
+        date: new Date().toLocaleDateString('ar-IQ')
+      });
+      saveData.serialCampaign.level += 1;
+      saveData.serialCampaign.activeKiller = generateSerialKillerArc(saveData.serialCampaign.level);
+      serialUI = { activeSuspectId: null, phoneSub: 'chats', accuseMastermindId: null, accuseSigIds: [] };
+      persistAll();
+
+      const nextArc = saveData.serialCampaign.activeKiller;
+      document.getElementById('accuseMainContainer').innerHTML = `
+        <div class="dossier-card rounded-2xl p-6 text-center space-y-4 fade-in border-emeraldInk/50">
+          <div class="inline-block official-stamp-green stamp-slam px-6 py-2 rounded-lg text-2xl font-black">تم القبض على القاتل المتسلسل!</div>
+          <h2 class="text-2xl font-black text-amber-100">كشفت هوية (${arc.codename}): <span class="text-amberLamp">${arc.trueMastermindName}</span></h2>
+          <p class="text-sm text-emerald-300 font-bold">+${rewardXP} XP — تم أرشفته في سجل القتلة المقبوض عليهم!</p>
+          <div class="p-4 rounded-xl bg-crimson/15 border border-crimson/40 text-sm text-red-100">
+            ⚠️ تحذير عاجل: ظهر قاتل متسلسل جديد وأكثر دهاءً في <strong>المستوى ${nextArc.level} (${nextArc.tierName})</strong> يُدعى <strong>${nextArc.codename}</strong>!
+          </div>
+          <button onclick="renderAll(); switchTab('scene');" class="px-8 py-3 rounded-xl bg-crimson hover:bg-red-700 text-white font-black text-sm shadow-xl">🩸 ابدأ مطاردة القاتل الجديد (المستوى ${nextArc.level})</button>
+        </div>`;
+    }
+
+    // =========================================================================
+    // 10. PROFILE, BACKUP EXPORT/IMPORT & INITIALIZATION
+    // =========================================================================
+    function openProfileModal() {
+      document.getElementById('profileModal').classList.remove('hidden');
+      document.getElementById('profileModal').classList.add('flex');
+      document.getElementById('profileStatsRow').innerHTML = `
+        <div class="p-2.5 rounded-xl bg-obsidian border border-deskBorder"><div class="text-[11px] text-slate-400">الرتبة</div><div class="font-black text-xs text-amberLamp mt-1">${getRank(saveData.xp)}</div></div>
+        <div class="p-2.5 rounded-xl bg-obsidian border border-deskBorder"><div class="text-[11px] text-slate-400">النقاط</div><div class="font-black text-lg text-sky-400">${saveData.xp}</div></div>
+        <div class="p-2.5 rounded-xl bg-obsidian border border-deskBorder"><div class="text-[11px] text-slate-400">القضايا العادية</div><div class="font-black text-lg text-emerald-400">${saveData.normalSolved}</div></div>
+        <div class="p-2.5 rounded-xl bg-obsidian border border-deskBorder"><div class="text-[11px] text-slate-400">القتلة المقبوض عليهم</div><div class="font-black text-lg text-red-400">${saveData.serialCampaign.capturedKillers.length}</div></div>
+      `;
+      const list = saveData.serialCampaign.capturedKillers;
+      document.getElementById('capturedKillersList').innerHTML = list.length === 0
+        ? `<div class="p-3 rounded-xl bg-obsidian border border-deskBorder text-xs text-slate-400 text-center">لم تقبض على أي قاتل متسلسل بعد. جرّب "مود القاتل المتسلسل"!</div>`
+        : list.map(k => `<div class="p-3 rounded-xl bg-obsidian border border-crimson/35 flex items-center justify-between text-xs"><div><strong class="text-red-300">${k.codename}</strong> — <span class="text-amber-100">${k.realName}</span><div class="text-[11px] text-slate-400">المستوى ${k.level} (${k.tierName}) • ${k.casesSolved} جرائم مترابطة</div></div><span class="text-emerald-400 font-bold">مقبوض عليه ✓</span></div>`).join('');
+    }
+    function closeProfileModal() {
+      document.getElementById('profileModal').classList.add('hidden');
+      document.getElementById('profileModal').classList.remove('flex');
+    }
+
+    function copySaveCode() {
+      const code = btoa(unescape(encodeURIComponent(JSON.stringify(saveData))));
+      const input = document.getElementById('importCodeInput');
+      const fallback = () => {
+        input.value = code; input.focus(); input.select();
+        showToast('انسخ الكود من الحقل أدناه واحتفظ به لاسترجاع تقدمك.');
+      };
+      const ok = () => showToast('تم نسخ كود الاستعادة! احتفظ به لاسترجاع تقدمك بأي وقت.');
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(ok, fallback);
+        } else { fallback(); }
+      } catch (e) { fallback(); }
+    }
+
+    function importSaveFile(e) {
+      const file = e.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          saveData = { ...createDefaultSave(), ...parsed };
+          if (!saveData.serialCampaign.activeKiller) {
+            saveData.serialCampaign.activeKiller = generateSerialKillerArc(saveData.serialCampaign.level);
+          }
+          persistAll();
+          closeProfileModal();
+          renderAll();
+          showToast('تم استيراد ملف الحفظ بنجاح!');
+        } catch (err) { showToast('ملف الحفظ غير صالح.'); }
+      };
+      reader.readAsText(file);
+    }
+
+    function importSaveCode() {
+      const val = document.getElementById('importCodeInput').value.trim();
+      if (!val) return;
+      try {
+        const parsed = JSON.parse(decodeURIComponent(escape(atob(val))));
+        saveData = { ...createDefaultSave(), ...parsed };
+        if (!saveData.serialCampaign.activeKiller) {
+          saveData.serialCampaign.activeKiller = generateSerialKillerArc(saveData.serialCampaign.level);
+        }
+        persistAll();
+        closeProfileModal();
+        renderAll();
+        showToast('تمت استعادة تقدمك من الكود بنجاح!');
+      } catch (e) { showToast('كود الاستعادة غير صالح.'); }
+    }
+
+    function openResetConfirm() {
+      document.getElementById('resetConfirmModal').classList.remove('hidden');
+      document.getElementById('resetConfirmModal').classList.add('flex');
+    }
+    function closeResetConfirm() {
+      document.getElementById('resetConfirmModal').classList.add('hidden');
+      document.getElementById('resetConfirmModal').classList.remove('flex');
+    }
+    function executeFullReset() {
+      saveData = createDefaultSave();
+      persistAll();
+      closeResetConfirm();
+      closeProfileModal();
+      startFreshNormalCase(false);
+      showToast('تم تصفير التقدم بالكامل.');
+    }
+
+    function dismissWelcomeBanner() {
+      document.getElementById('welcomeBackBanner').classList.add('hidden');
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = 'pointer-events-auto bg-paper border-2 border-ink text-ink px-4 py-2.5 rounded-[2px] shadow-[3px_3px_0_rgba(0,0,0,0.45)] text-xs font-bold flex items-center gap-2 fade-in';
+      el.innerHTML = `<span class="text-archGreen">✓</span><span>${msg}</span>`;
+      box.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.25s'; setTimeout(() => el.remove(), 260); }, 3200);
+    }
+
+    // ==================== BOOTSTRAP ====================
+    window.onload = async function () {
+      SoundEngine.loadPrefs();
+      const loaded = await loadPersistentSave();
+      saveData = loaded.data;
+
+      if (!saveData.serialCampaign.activeKiller) {
+        saveData.serialCampaign.activeKiller = generateSerialKillerArc(saveData.serialCampaign.level);
+      }
+
+      if (loaded.returning && (saveData.xp > 0 || saveData.normalCaseCounter > 0)) {
+        const arc = saveData.serialCampaign.activeKiller;
+        document.getElementById('welcomeBackSub').textContent =
+          `رتبتك: ${getRank(saveData.xp)} (${saveData.xp} XP) • مطاردة القاتل المتسلسل: ${arc.codename} (المستوى ${arc.level} — الجريمة ${arc.currentCaseIndex + 1} من ${arc.totalCases}).`;
+        document.getElementById('welcomeBackBanner').classList.remove('hidden');
+      }
+
+      startFreshNormalCase(false);
+    };
+  </script>
+</body>
+</html>
